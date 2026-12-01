@@ -1,0 +1,1909 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Petualangan Seru di Taman Hijau Bersama Bimo - PAUD 5–6 Tahun</title>
+    <!-- Tailwind CSS untuk tata letak responsif 16:9 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Font bulat ramah anak yang berjalan 100% tanpa koneksi internet */
+        * {
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', 'Chalkboard SE', 'Trebuchet MS', 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(180deg, #7DD3FC 0%, #E0F2FE 62%, #86EFAC 62%, #22C55E 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #1E293B;
+        }
+
+        /* Animasi Ringan Taman Hijau */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+
+        @keyframes sway {
+            0%, 100% { transform: rotate(-3deg); }
+            50% { transform: rotate(3deg); }
+        }
+
+        @keyframes flutter {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(8px, -10px) rotate(6deg); }
+            50% { transform: translate(0, -16px) rotate(0deg); }
+            75% { transform: translate(-8px, -8px) rotate(-6deg); }
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.75); opacity: 0; }
+            80% { transform: scale(1.05); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes gentleShake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-7px); }
+            75% { transform: translateX(7px); }
+        }
+
+        @keyframes starSpin {
+            0% { transform: scale(0) rotate(-30deg); }
+            70% { transform: scale(1.25) rotate(20deg); }
+            100% { transform: scale(1) rotate(0deg); }
+        }
+
+        .animate-float { animation: float 3.6s ease-in-out infinite; }
+        .animate-sway { animation: sway 4s ease-in-out infinite; transform-origin: bottom center; }
+        .animate-flutter { animation: flutter 4.5s ease-in-out infinite; }
+        .animate-pop { animation: popIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+        .animate-shake { animation: gentleShake 0.4s ease-in-out; }
+        .animate-star { animation: starSpin 0.6s ease-out forwards; }
+
+        /* Tombol 3D Besar Ramah Proyektor */
+        .btn-3d {
+            transition: all 0.15s ease;
+            box-shadow: 0 5px 0 rgba(0, 0, 0, 0.18);
+            border: 3px solid rgba(255, 255, 255, 0.85);
+        }
+        .btn-3d:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.04);
+        }
+        .btn-3d:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 rgba(0, 0, 0, 0.18);
+        }
+
+        /* Kartu Interaktif */
+        .card-tile {
+            transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 6px 14px rgba(0,0,0,0.08);
+            border: 4px solid #FFFFFF;
+        }
+        .card-tile:hover {
+            transform: translateY(-4px) scale(1.02);
+            border-color: #FBBF24;
+        }
+
+        /* Drag & Drop */
+        .draggable-item { cursor: grab; }
+        .draggable-item:active { cursor: grabbing; }
+        .drop-zone {
+            border: 4px dashed #94A3B8;
+            transition: all 0.2s;
+        }
+        .drop-zone.drag-over {
+            background-color: #FEF08A;
+            border-color: #F59E0B;
+            transform: scale(1.04);
+        }
+
+        /* Awan Taman */
+        .cloud-deco {
+            position: fixed;
+            background: rgba(255, 255, 255, 0.88);
+            border-radius: 999px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Cetak Laporan */
+        @media print {
+            body { background: #FFFFFF !important; }
+            .no-print { display: none !important; }
+            #screen-report {
+                box-shadow: none !important;
+                border: none !important;
+                padding: 0 !important;
+            }
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+    <!-- Dekorasi Taman Hijau (Matahari & Awan) -->
+    <div class="fixed top-4 right-6 w-20 h-20 rounded-full bg-yellow-300 border-4 border-amber-400 shadow-lg flex items-center justify-center text-4xl pointer-events-none z-0 animate-float no-print">
+        ☀️
+    </div>
+    <div class="cloud-deco w-44 h-14 top-6 left-8 animate-float no-print"></div>
+    <div class="cloud-deco w-52 h-16 top-16 left-1/3 animate-float no-print" style="animation-delay: 1.4s;"></div>
+
+    <!-- HEADER NAVIGASI ATAS -->
+    <header class="relative z-20 flex flex-wrap items-center justify-between px-4 py-2.5 md:px-8 bg-white/95 backdrop-blur-md shadow-md border-b-4 border-emerald-400 no-print">
+        <div class="flex items-center gap-2.5">
+            <button onclick="navigateTo('menu')" class="btn-3d bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold px-4 py-2 rounded-2xl text-base flex items-center gap-1.5">
+                <span>🏡</span> <span class="hidden sm:inline">Menu Utama</span>
+            </button>
+            <span class="hidden lg:inline-flex items-center gap-1.5 bg-green-100 border-2 border-green-300 px-3 py-1.5 rounded-xl text-green-900 font-bold text-sm">
+                🌿 Taman Hijau PAUD (5–6 Tahun)
+            </span>
+        </div>
+
+        <!-- Papan Bintang & Tingkat Kesulitan Aktif -->
+        <div class="flex items-center gap-3">
+            <div class="bg-yellow-100 border-3 border-yellow-400 px-4 py-1 rounded-2xl flex items-center gap-2 shadow-inner">
+                <span class="text-2xl">⭐</span>
+                <span class="font-extrabold text-2xl text-yellow-700" id="header-stars">0</span>
+            </div>
+            <span id="header-diff-badge" class="hidden sm:inline-block bg-sky-100 text-sky-800 border-2 border-sky-300 px-3 py-1 rounded-xl font-bold text-xs">
+                Level: Sedang
+            </span>
+        </div>
+
+        <!-- Tombol Kontrol Narasi, Musik, Pengaturan Guru & Laporan -->
+        <div class="flex items-center gap-2">
+            <button onclick="repeatSpeech()" title="Ulangi Narasi Bimo" class="btn-3d bg-blue-500 hover:bg-blue-600 text-white font-bold px-3 py-2 rounded-2xl text-sm md:text-base flex items-center gap-1">
+                <span>🔊</span> <span class="hidden md:inline">Ulangi</span>
+            </button>
+            <button onclick="toggleNarration()" id="btn-narration" class="btn-3d bg-indigo-500 hover:bg-indigo-600 text-white font-bold px-3 py-2 rounded-2xl text-xs md:text-sm">
+                🗣️ Suara: ON
+            </button>
+            <button onclick="toggleMusic()" id="btn-music" class="btn-3d bg-purple-500 hover:bg-purple-600 text-white font-bold px-3 py-2 rounded-2xl text-xs md:text-sm">
+                🔇 Musik: OFF
+            </button>
+            <button onclick="openModal('modal-teacher')" title="Pengaturan & Panduan Guru" class="btn-3d bg-amber-500 hover:bg-amber-600 text-white font-bold px-3 py-2 rounded-2xl text-xs md:text-sm">
+                ⚙️ Guru
+            </button>
+            <button onclick="navigateTo('report')" class="btn-3d bg-teal-600 hover:bg-teal-700 text-white font-bold px-3 py-2 rounded-2xl text-xs md:text-sm">
+                📋 Laporan
+            </button>
+        </div>
+    </header>
+
+    <!-- KONTAINER UTAMA (LANDSCAPE 16:9 RAMAH PROYEKTOR) -->
+    <main class="relative z-10 flex-grow flex items-center justify-center p-3 md:p-5">
+
+        <!-- =========================================================
+             0. HALAMAN PEMBUKA (SPLASH SCREEN)
+        ========================================================== -->
+        <section id="screen-splash" class="w-full max-w-6xl bg-white/95 rounded-3xl shadow-2xl border-8 border-emerald-400 p-6 md:p-10 animate-pop relative overflow-hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <!-- Ilustrasi Taman & Karakter Bimo, Lili, Kiko, Mimi -->
+                <div class="lg:col-span-6 flex flex-col items-center">
+                    <div class="relative w-full max-w-md bg-gradient-to-b from-sky-100 to-green-200 rounded-3xl p-4 border-4 border-green-300 shadow-inner">
+                        <!-- Kupu-kupu Lili & Burung Kiko -->
+                        <div class="flex justify-between items-center px-3">
+                            <span class="text-4xl animate-flutter" title="Lili si Kupu-kupu">🦋</span>
+                            <span class="text-4xl animate-float" title="Kiko si Burung">🐦</span>
+                        </div>
+                        <!-- Bimo si Beruang -->
+                        <div id="bimo-splash" class="w-48 h-48 md:w-56 md:h-56 mx-auto animate-float"></div>
+                        <!-- Bunga Mekar & Mimi si Kelinci -->
+                        <div class="flex justify-around items-end mt-1 text-3xl">
+                            <span class="animate-sway">🌻</span>
+                            <span class="animate-sway" style="animation-delay: 0.5s;">🌷</span>
+                            <span class="text-4xl animate-float" title="Mimi si Kelinci">🐰</span>
+                            <span class="animate-sway" style="animation-delay: 1s;">🌺</span>
+                            <span class="animate-sway" style="animation-delay: 1.5s;">🌼</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Judul & Tombol Pembuka -->
+                <div class="lg:col-span-6 flex flex-col items-center lg:items-start text-center lg:text-left">
+                    <span class="bg-emerald-100 text-emerald-800 font-extrabold px-4 py-1.5 rounded-full text-sm border-2 border-emerald-300 mb-3">
+                        🌱 MEDIA PEMBELAJARAN INTERAKTIF PAUD (5–6 TAHUN) 🌱
+                    </span>
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-emerald-700 leading-tight">
+                        PETUALANGAN SERU DI TAMAN HIJAU
+                    </h1>
+                    <p class="text-xl md:text-2xl font-bold text-amber-600 mt-2 mb-6">
+                        Bersama Bimo, Lili, Kiko, dan Mimi!
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-4 w-full">
+                        <button onclick="startAdventure()" class="btn-3d bg-gradient-to-r from-green-500 to-emerald-600 text-white font-extrabold text-2xl py-4 px-8 rounded-3xl flex items-center justify-center gap-3 flex-grow">
+                            <span>🚀</span> MULAI PETUALANGAN
+                        </button>
+                        <button onclick="openModal('modal-guide')" class="btn-3d bg-amber-500 hover:bg-amber-600 text-white font-extrabold text-xl py-4 px-6 rounded-3xl flex items-center justify-center gap-2">
+                            <span>📖</span> PANDUAN BERMAIN
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             1. MENU UTAMA (8 PILIHAN KEGIATAN)
+        ========================================================== -->
+        <section id="screen-menu" class="hidden w-full max-w-6xl bg-white/95 rounded-3xl shadow-2xl border-8 border-emerald-400 p-5 md:p-7 animate-pop">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                <div class="flex items-center gap-3">
+                    <div id="bimo-menu-mini" class="w-16 h-16 shrink-0"></div>
+                    <div>
+                        <h2 class="text-2xl md:text-3xl font-extrabold text-emerald-700">🏡 Peta Petualangan Taman Hijau</h2>
+                        <p class="text-sm md:text-base font-bold text-slate-600">Pilih kegiatan belajar dan bermain bersama Bimo!</p>
+                    </div>
+                </div>
+                <button onclick="openModal('modal-teacher')" class="btn-3d bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold px-4 py-2 rounded-2xl text-sm border-slate-300">
+                    ⚙️ Kontrol & Panduan Guru
+                </button>
+            </div>
+
+            <!-- Grid 8 Kegiatan Utama -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- Kegiatan 1 -->
+                <div onclick="openActivity1()" class="card-tile cursor-pointer bg-gradient-to-br from-lime-100 to-green-200 rounded-3xl p-4 flex flex-col items-center text-center relative">
+                    <span id="done-act1" class="hidden absolute top-2 right-2 bg-emerald-600 text-white text-xs font-bold px-2.5 py-0.5 rounded-full">✅ Selesai</span>
+                    <div class="text-5xl mb-2">🌳</div>
+                    <h3 class="text-lg font-extrabold text-green-900">1. Mengenal Jenis-Jenis Tanaman</h3>
+                    <p class="text-xs font-semibold text-green-800 mt-1">Buah, sayur, bunga, obat & bumbu</p>
+                </div>
+
+                <!-- Kegiatan 2 -->
+                <div onclick="openActivity2()" class="card-tile cursor-pointer bg-gradient-to-br from-amber-100 to-yellow-200 rounded-3xl p-4 flex flex-col items-center text-center relative">
+                    <span id="done-act2" class="hidden absolute top-2 right-2 bg-emerald-600 text-white text-xs font-bold px-2.5 py-0.5 rounded-full">✅ Selesai</span>
+                    <div class="text-5xl mb-2">🌻</div>
+                    <h3 class="text-lg font-extrabold text-amber-900">2. Mengenal Bagian Tanaman</h3>
+                    <p class="text-xs font-semibold text-amber-800 mt-1">Akar, batang, daun, bunga, buah, biji</p>
+                </div>
+
+                <!-- Kegiatan 3 -->
+                <div onclick="openActivity3()" class="card-tile cursor-pointer bg-gradient-to-br from-sky-100 to-cyan-200 rounded-3xl p-4 flex flex-col items-center text-center relative">
+                    <span id="done-act3" class="hidden absolute top-2 right-2 bg-emerald-600 text-white text-xs font-bold px-2.5 py-0.5 rounded-full">✅ Selesai</span>
+                    <div class="text-5xl mb-2">💧☀️</div>
+                    <h3 class="text-lg font-extrabold text-sky-900">3. Apa yang Dibutuhkan Tanaman?</h3>
+                    <p class="text-xs font-semibold text-sky-800 mt-1">Bantu tanaman tumbuh sehat</p>
+                </div>
+
+                <!-- Kegiatan 4 -->
+                <div onclick="openActivity4()" class="card-tile cursor-pointer bg-gradient-to-br from-orange-100 to-amber-200 rounded-3xl p-4 flex flex-col items-center text-center relative">
+                    <span id="done-act4" class="hidden absolute top-2 right-2 bg-emerald-600 text-white text-xs font-bold px-2.5 py-0.5 rounded-full">✅ Selesai</span>
+                    <div class="text-5xl mb-2">🌱➡️🌳</div>
+                    <h3 class="text-lg font-extrabold text-orange-900">4. Petualangan Pertumbuhan</h3>
+                    <p class="text-xs font-semibold text-orange-800 mt-1">Urutan biji tumbuh menjadi tanaman</p>
+                </div>
+
+                <!-- Kegiatan 5 -->
+                <div onclick="openActivity5()" class="card-tile cursor-pointer bg-gradient-to-br from-teal-100 to-emerald-200 rounded-3xl p-4 flex flex-col items-center text-center relative">
+                    <span id="done-act5" class="hidden absolute top-2 right-2 bg-emerald-600 text-white text-xs font-bold px-2.5 py-0.5 rounded-full">✅ Selesai</span>
+                    <div class="text-5xl mb-2">🍎🦋</div>
+                    <h3 class="text-lg font-extrabold text-teal-900">5. Manfaat Tanaman</h3>
+                    <p class="text-xs font-semibold text-teal-800 mt-1">Makanan, udara bersih & keteduhan</p>
+                </div>
+
+                <!-- Kegiatan 6 -->
+                <div onclick="openActivity6()" class="card-tile cursor-pointer bg-gradient-to-br from-blue-100 to-indigo-200 rounded-3xl p-4 flex flex-col items-center text-center relative">
+                    <span id="done-act6" class="hidden absolute top-2 right-2 bg-emerald-600 text-white text-xs font-bold px-2.5 py-0.5 rounded-full">✅ Selesai</span>
+                    <div class="text-5xl mb-2">🚿🪴</div>
+                    <h3 class="text-lg font-extrabold text-blue-900">6. Ayo Merawat Tanaman</h3>
+                    <p class="text-xs font-semibold text-blue-800 mt-1">Menanam biji & menyiram taman</p>
+                </div>
+
+                <!-- Kegiatan 7 -->
+                <div onclick="openActivity7()" class="card-tile cursor-pointer bg-gradient-to-br from-purple-100 to-fuchsia-200 rounded-3xl p-4 flex flex-col items-center text-center relative">
+                    <span id="done-act7" class="hidden absolute top-2 right-2 bg-emerald-600 text-white text-xs font-bold px-2.5 py-0.5 rounded-full">✅ Selesai</span>
+                    <div class="text-5xl mb-2">♻️🗑️</div>
+                    <h3 class="text-lg font-extrabold text-purple-900">7. Menjaga Kebersihan Lingkungan</h3>
+                    <p class="text-xs font-semibold text-purple-800 mt-1">Selamatkan Taman Bimo & memilah sampah</p>
+                </div>
+
+                <!-- Kegiatan 8 -->
+                <div onclick="openActivity8()" class="card-tile cursor-pointer bg-gradient-to-br from-rose-100 to-pink-200 rounded-3xl p-4 flex flex-col items-center text-center relative">
+                    <span id="done-act8" class="hidden absolute top-2 right-2 bg-emerald-600 text-white text-xs font-bold px-2.5 py-0.5 rounded-full">✅ Selesai</span>
+                    <div class="text-5xl mb-2">🌟🏆</div>
+                    <h3 class="text-lg font-extrabold text-rose-900">8. Kuis dan Permainan Bintang</h3>
+                    <p class="text-xs font-semibold text-rose-800 mt-1">Tantangan seru bersama Bimo & teman!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             KEGIATAN 1: MENGENAL JENIS-JENIS TANAMAN & KELOMPOKNYA
+        ========================================================== -->
+        <section id="screen-act1" class="hidden w-full max-w-6xl bg-white/95 rounded-3xl shadow-2xl border-8 border-green-400 p-5 md:p-7 animate-pop">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <button onclick="navigateTo('menu')" class="btn-3d bg-slate-500 text-white font-bold px-4 py-2 rounded-xl">⬅️ Menu Utama</button>
+                <h2 class="text-2xl md:text-3xl font-extrabold text-green-700">🌳 Mengenal Jenis-Jenis Tanaman</h2>
+                <div class="flex gap-2">
+                    <button onclick="setAct1Tab('explore')" id="tab-a1-explore" class="px-4 py-1.5 rounded-full font-bold bg-green-600 text-white">1. Jelajah Tanaman</button>
+                    <button onclick="setAct1Tab('sort')" id="tab-a1-sort" class="px-4 py-1.5 rounded-full font-bold bg-amber-400 text-slate-900">2. Main Kelompokkan</button>
+                </div>
+            </div>
+
+            <!-- SUB-TAMPILAN A: EKSPLORASI 4 KELOMPOK TANAMAN -->
+            <div id="a1-explore-view">
+                <div class="flex flex-wrap justify-center gap-2 mb-4">
+                    <button onclick="filterPlantGroup('buah')" class="plant-grp-btn px-4 py-1.5 rounded-2xl font-extrabold text-sm bg-orange-500 text-white" data-grp="buah">🍎 Tanaman Buah</button>
+                    <button onclick="filterPlantGroup('sayur')" class="plant-grp-btn px-4 py-1.5 rounded-2xl font-extrabold text-sm bg-slate-200 text-slate-700" data-grp="sayur">🥕 Tanaman Sayur</button>
+                    <button onclick="filterPlantGroup('bunga')" class="plant-grp-btn px-4 py-1.5 rounded-2xl font-extrabold text-sm bg-slate-200 text-slate-700" data-grp="bunga">🌺 Tanaman Bunga</button>
+                    <button onclick="filterPlantGroup('obat')" class="plant-grp-btn px-4 py-1.5 rounded-2xl font-extrabold text-sm bg-slate-200 text-slate-700" data-grp="obat">🌿 Tanaman Obat & Bumbu</button>
+                </div>
+
+                <!-- Kartu Sorotan Tanaman -->
+                <div class="bg-green-50 border-3 border-green-300 rounded-3xl p-4 mb-4 flex flex-col sm:flex-row items-center gap-5">
+                    <div id="a1-spot-emoji" class="text-7xl bg-white w-28 h-28 rounded-3xl flex items-center justify-center shadow-md shrink-0">🥭</div>
+                    <div class="text-center sm:text-left">
+                        <span id="a1-spot-group" class="text-xs font-extrabold uppercase bg-orange-200 text-orange-900 px-3 py-0.5 rounded-full">Tanaman Buah</span>
+                        <h3 id="a1-spot-name" class="text-3xl font-extrabold text-green-800 mt-1">Mangga</h3>
+                        <p id="a1-spot-desc" class="text-lg font-bold text-slate-700 mt-1">Ini adalah tanaman mangga. Pohon mangga memiliki batang yang kuat, daun hijau, dan buah yang manis.</p>
+                        <button onclick="repeatSpeech()" class="mt-2 btn-3d bg-green-600 text-white font-bold px-4 py-1.5 rounded-xl text-sm">🔊 Ulangi Penjelasan</button>
+                    </div>
+                </div>
+
+                <!-- Daftar Kartu Tanaman dalam Kelompok -->
+                <div id="a1-plant-list" class="grid grid-cols-2 sm:grid-cols-5 gap-3"></div>
+            </div>
+
+            <!-- SUB-TAMPILAN B: PERMAINAN MENGELOMPOKKAN JENIS TANAMAN -->
+            <div id="a1-sort-view" class="hidden">
+                <p class="text-center text-lg font-bold text-slate-700 mb-3">
+                    Tarik atau klik tanaman ke kotak kelompok yang benar! (<span id="a1-sort-count">0/6</span>)
+                </p>
+                <!-- Tanaman untuk dikelompokkan -->
+                <div id="a1-sort-items" class="flex flex-wrap justify-center gap-3 mb-5"></div>
+                <!-- 4 Kotak Kelompok -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                    <div class="drop-zone bg-orange-50 rounded-3xl p-4 text-center min-h-[140px] cursor-pointer" data-target-grp="buah" onclick="clickPlantBucket('buah')">
+                        <div class="text-4xl mb-1">🍎</div>
+                        <p class="font-extrabold text-orange-800">Tanaman Buah</p>
+                        <div class="bucket-items flex flex-wrap justify-center gap-1 mt-2 text-2xl"></div>
+                    </div>
+                    <div class="drop-zone bg-lime-50 rounded-3xl p-4 text-center min-h-[140px] cursor-pointer" data-target-grp="sayur" onclick="clickPlantBucket('sayur')">
+                        <div class="text-4xl mb-1">🥕</div>
+                        <p class="font-extrabold text-lime-800">Tanaman Sayur</p>
+                        <div class="bucket-items flex flex-wrap justify-center gap-1 mt-2 text-2xl"></div>
+                    </div>
+                    <div class="drop-zone bg-pink-50 rounded-3xl p-4 text-center min-h-[140px] cursor-pointer" data-target-grp="bunga" onclick="clickPlantBucket('bunga')">
+                        <div class="text-4xl mb-1">🌺</div>
+                        <p class="font-extrabold text-pink-800">Tanaman Bunga</p>
+                        <div class="bucket-items flex flex-wrap justify-center gap-1 mt-2 text-2xl"></div>
+                    </div>
+                    <div class="drop-zone bg-emerald-50 rounded-3xl p-4 text-center min-h-[140px] cursor-pointer" data-target-grp="obat" onclick="clickPlantBucket('obat')">
+                        <div class="text-4xl mb-1">🌿</div>
+                        <p class="font-extrabold text-emerald-800">Obat & Bumbu</p>
+                        <div class="bucket-items flex flex-wrap justify-center gap-1 mt-2 text-2xl"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             KEGIATAN 2: MENGENAL BAGIAN-BAGIAN TANAMAN
+        ========================================================== -->
+        <section id="screen-act2" class="hidden w-full max-w-6xl bg-white/95 rounded-3xl shadow-2xl border-8 border-amber-400 p-5 md:p-7 animate-pop">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <button onclick="navigateTo('menu')" class="btn-3d bg-slate-500 text-white font-bold px-4 py-2 rounded-xl">⬅️ Menu Utama</button>
+                <h2 class="text-2xl md:text-3xl font-extrabold text-amber-700">🌻 Bagian-Bagian Tanaman</h2>
+                <span id="a2-progress" class="bg-amber-100 text-amber-900 font-extrabold px-4 py-1.5 rounded-full">0 / 6 Terpasang</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+                <!-- Ilustrasi Tanaman Lengkap dengan Zona Target -->
+                <div class="lg:col-span-6 bg-sky-50 border-4 border-sky-200 rounded-3xl p-4 flex flex-col items-center">
+                    <svg viewBox="0 0 340 340" class="w-full max-w-xs h-auto">
+                        <!-- Tanah -->
+                        <rect x="0" y="255" width="340" height="85" rx="12" fill="#92400E"/>
+                        <rect x="0" y="248" width="340" height="14" fill="#22C55E"/>
+                        <!-- Akar -->
+                        <path d="M170 255 Q145 280 120 310 M170 255 Q170 295 165 322 M170 255 Q195 285 220 312" stroke="#FDE68A" stroke-width="6" stroke-linecap="round" fill="none"/>
+                        <!-- Batang -->
+                        <rect x="163" y="95" width="14" height="160" rx="6" fill="#16A34A"/>
+                        <!-- Daun Kiri & Kanan -->
+                        <ellipse cx="132" cy="185" rx="34" ry="16" transform="rotate(-20 132 185)" fill="#22C55E" stroke="#15803D" stroke-width="3"/>
+                        <ellipse cx="208" cy="160" rx="34" ry="16" transform="rotate(20 208 160)" fill="#22C55E" stroke="#15803D" stroke-width="3"/>
+                        <!-- Bunga di Puncak -->
+                        <circle cx="170" cy="75" r="28" fill="#FACC15"/>
+                        <circle cx="170" cy="75" r="14" fill="#B45309"/>
+                        <!-- Buah & Biji di Samping -->
+                        <circle cx="125" cy="125" r="22" fill="#EF4444" stroke="#991B1B" stroke-width="3"/>
+                        <ellipse cx="222" cy="222" rx="14" ry="10" fill="#F59E0B" stroke="#78350F" stroke-width="3"/>
+                    </svg>
+                    <p id="a2-info-box" class="mt-2 text-center font-bold text-sm md:text-base text-slate-700 bg-white p-3 rounded-2xl border-2 border-amber-200 w-full">
+                        Klik bagian tanaman di samping untuk mendengarkan fungsinya, lalu pasangkan namanya!
+                    </p>
+                </div>
+
+                <!-- Kartu Bagian Tanaman (Klik untuk belajar & Drag/Klik untuk memasangkan) -->
+                <div class="lg:col-span-6 grid grid-cols-2 gap-3" id="a2-parts-grid"></div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             KEGIATAN 3: APA YANG DIBUTUHKAN TANAMAN?
+        ========================================================== -->
+        <section id="screen-act3" class="hidden w-full max-w-6xl bg-white/95 rounded-3xl shadow-2xl border-8 border-sky-400 p-5 md:p-7 animate-pop">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <button onclick="navigateTo('menu')" class="btn-3d bg-slate-500 text-white font-bold px-4 py-2 rounded-xl">⬅️ Menu Utama</button>
+                <h2 class="text-2xl md:text-3xl font-extrabold text-sky-700">💧☀️ Bantu Tanaman Tumbuh Sehat</h2>
+                <span id="a3-progress" class="bg-sky-100 text-sky-900 font-extrabold px-4 py-1.5 rounded-full">0 / 4 Kebutuhan</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                <!-- Pot Tanaman Target -->
+                <div id="a3-plant-dropzone" class="md:col-span-6 drop-zone bg-gradient-to-b from-sky-50 to-emerald-50 rounded-3xl p-6 flex flex-col items-center text-center cursor-pointer" onclick="handleA3ClickTarget()">
+                    <div id="a3-plant-visual" class="text-8xl md:text-9xl transition-all duration-500 my-2">🥀</div>
+                    <p id="a3-plant-status" class="text-xl font-extrabold text-slate-700">Tanaman ini masih layu. Ayo beri kebutuhan yang tepat!</p>
+                    <div id="a3-given-badges" class="flex flex-wrap justify-center gap-2 mt-3"></div>
+                </div>
+
+                <!-- Pilihan Kebutuhan & Pengalih Perhatian -->
+                <div class="md:col-span-6">
+                    <p class="font-extrabold text-slate-700 mb-3 text-center">Tarik atau klik benda yang dibutuhkan tanaman:</p>
+                    <div id="a3-choices" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             KEGIATAN 4: PETUALANGAN PERTUMBUHAN TANAMAN
+        ========================================================== -->
+        <section id="screen-act4" class="hidden w-full max-w-6xl bg-white/95 rounded-3xl shadow-2xl border-8 border-orange-400 p-5 md:p-7 animate-pop">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <button onclick="navigateTo('menu')" class="btn-3d bg-slate-500 text-white font-bold px-4 py-2 rounded-xl">⬅️ Menu Utama</button>
+                <h2 class="text-2xl md:text-3xl font-extrabold text-orange-700">🌱 Urutan Pertumbuhan Tanaman</h2>
+                <button onclick="initActivity4()" class="btn-3d bg-amber-500 text-white font-bold px-4 py-1.5 rounded-xl text-sm">🔄 Ulangi Susun</button>
+            </div>
+
+            <p class="text-center text-base md:text-lg font-bold text-slate-700 mb-4">
+                Klik atau tarik tahap pertumbuhan tanaman secara berurutan mulai dari langkah <b>1 (Biji)</b> sampai <b>5 (Tanaman Berbuah)</b>!
+            </p>
+
+            <!-- 5 Kotak Urutan (1 - 5) -->
+            <div id="a4-slots" class="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-5"></div>
+
+            <!-- Pilihan Tahap Acak -->
+            <div id="a4-pool" class="grid grid-cols-2 sm:grid-cols-5 gap-3 bg-orange-50 p-4 rounded-3xl border-3 border-orange-200"></div>
+        </section>
+
+        <!-- =========================================================
+             KEGIATAN 5: MANFAAT TANAMAN
+        ========================================================== -->
+        <section id="screen-act5" class="hidden w-full max-w-5xl bg-white/95 rounded-3xl shadow-2xl border-8 border-teal-400 p-5 md:p-7 animate-pop">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <button onclick="navigateTo('menu')" class="btn-3d bg-slate-500 text-white font-bold px-4 py-2 rounded-xl">⬅️ Menu Utama</button>
+                <h2 class="text-2xl md:text-3xl font-extrabold text-teal-700">🍎 Apa Manfaat Tanaman Ini?</h2>
+                <span id="a5-progress" class="bg-teal-100 text-teal-900 font-extrabold px-4 py-1.5 rounded-full">Soal 1 / 5</span>
+            </div>
+
+            <div class="bg-teal-50 border-4 border-teal-200 rounded-3xl p-5 mb-5 flex flex-col sm:flex-row items-center gap-6">
+                <div id="a5-emoji" class="text-8xl bg-white w-32 h-32 rounded-3xl flex items-center justify-center shadow-md shrink-0">🌳</div>
+                <div class="text-center sm:text-left">
+                    <h3 id="a5-title" class="text-2xl md:text-3xl font-extrabold text-teal-900">Pohon Besar yang Rindang</h3>
+                    <p class="text-lg font-bold text-slate-600 mt-1">Pilih manfaat yang sesuai dengan gambar tanaman ini!</p>
+                </div>
+            </div>
+
+            <div id="a5-options" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+        </section>
+
+        <!-- =========================================================
+             KEGIATAN 6: AYO MERAWAT TANAMAN
+        ========================================================== -->
+        <section id="screen-act6" class="hidden w-full max-w-6xl bg-white/95 rounded-3xl shadow-2xl border-8 border-blue-400 p-5 md:p-7 animate-pop">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <button onclick="navigateTo('menu')" class="btn-3d bg-slate-500 text-white font-bold px-4 py-2 rounded-xl">⬅️ Menu Utama</button>
+                <h2 class="text-2xl md:text-3xl font-extrabold text-blue-700">🚿 Bantu Bimo Merawat Taman</h2>
+                <span id="a6-step-badge" class="bg-blue-100 text-blue-900 font-extrabold px-4 py-1.5 rounded-full">Langkah 1 / 4</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                <!-- Area Taman Bimo -->
+                <div id="a6-garden-box" class="md:col-span-7 bg-gradient-to-b from-sky-100 to-green-200 border-4 border-green-400 rounded-3xl p-6 text-center cursor-pointer" onclick="performGardenCareStep()">
+                    <div id="a6-garden-visual" class="text-8xl my-3 transition-all duration-500">🪴🗑️</div>
+                    <p id="a6-instruction" class="text-xl md:text-2xl font-extrabold text-slate-800 bg-white/90 p-3 rounded-2xl">
+                        Langkah 1: Ayo bersihkan daun kering dan sampah di sekitar pot!
+                    </p>
+                </div>
+
+                <!-- Pilihan Alat Merawat Taman (Aman untuk anak PAUD) -->
+                <div class="md:col-span-5 grid grid-cols-2 gap-3" id="a6-tools"></div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             KEGIATAN 7: MENJAGA KEBERSIHAN LINGKUNGAN
+        ========================================================== -->
+        <section id="screen-act7" class="hidden w-full max-w-6xl bg-white/95 rounded-3xl shadow-2xl border-8 border-purple-400 p-5 md:p-7 animate-pop">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <button onclick="navigateTo('menu')" class="btn-3d bg-slate-500 text-white font-bold px-4 py-2 rounded-xl">⬅️ Menu Utama</button>
+                <h2 class="text-2xl md:text-3xl font-extrabold text-purple-700">♻️ Selamatkan Taman Bimo</h2>
+                <div class="flex gap-2">
+                    <button onclick="setAct7Mode('trash')" id="btn-a7-trash" class="px-4 py-1.5 rounded-full font-bold bg-purple-600 text-white">1. Pilah Sampah</button>
+                    <button onclick="setAct7Mode('habit')" id="btn-a7-habit" class="px-4 py-1.5 rounded-full font-bold bg-amber-400 text-slate-900">2. Perilaku Baik</button>
+                </div>
+            </div>
+
+            <!-- Sub-permainan 1: Pilah Sampah Organik & Anorganik -->
+            <div id="a7-trash-view">
+                <p class="text-center text-base md:text-lg font-bold text-slate-700 mb-3">
+                    Tarik atau klik sampah ke tempat sampah yang tepat agar taman Bimo kembali bersih! (<span id="a7-trash-count">0/6</span>)
+                </p>
+                <div id="a7-trash-items" class="flex flex-wrap justify-center gap-3 mb-5"></div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 max-w-3xl mx-auto">
+                    <div class="drop-zone bg-green-50 border-green-500 rounded-3xl p-5 text-center cursor-pointer" data-bin="organik" onclick="clickTrashBin('organik')">
+                        <div class="text-5xl mb-1">🟢🗑️</div>
+                        <h3 class="text-xl font-extrabold text-green-800">Sampah Organik</h3>
+                        <p class="text-xs font-bold text-green-700">(Daun kering, sisa buah, kulit pisang)</p>
+                        <div class="bin-collected flex justify-center gap-2 mt-2 text-2xl"></div>
+                    </div>
+                    <div class="drop-zone bg-amber-50 border-amber-500 rounded-3xl p-5 text-center cursor-pointer" data-bin="anorganik" onclick="clickTrashBin('anorganik')">
+                        <div class="text-5xl mb-1">🟡🗑️</div>
+                        <h3 class="text-xl font-extrabold text-amber-800">Sampah Anorganik</h3>
+                        <p class="text-xs font-bold text-amber-700">(Botol plastik, kaleng, kertas bekas)</p>
+                        <div class="bin-collected flex justify-center gap-2 mt-2 text-2xl"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sub-permainan 2: Mana Perilaku Baik Menjaga Lingkungan? -->
+            <div id="a7-habit-view" class="hidden">
+                <div class="bg-purple-50 border-3 border-purple-200 rounded-3xl p-4 mb-4 text-center">
+                    <p id="a7-habit-q" class="text-2xl font-extrabold text-purple-900">Mana perilaku yang baik untuk menjaga lingkungan?</p>
+                </div>
+                <div id="a7-habit-options" class="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-4xl mx-auto"></div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             KEGIATAN 8: KUIS DAN PERMAINAN BINTANG
+        ========================================================== -->
+        <section id="screen-act8" class="hidden w-full max-w-5xl bg-white/95 rounded-3xl shadow-2xl border-8 border-rose-400 p-5 md:p-7 animate-pop">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <button onclick="navigateTo('menu')" class="btn-3d bg-slate-500 text-white font-bold px-4 py-2 rounded-xl">⬅️ Menu Utama</button>
+                <h2 class="text-2xl md:text-3xl font-extrabold text-rose-600">🌟 Kuis dan Permainan Bintang</h2>
+                <span id="a8-progress" class="bg-rose-100 text-rose-800 font-extrabold px-4 py-1.5 rounded-full">Soal 1 / 10</span>
+            </div>
+
+            <div class="w-full bg-rose-100 h-3.5 rounded-full overflow-hidden mb-5">
+                <div id="a8-bar" class="bg-rose-500 h-full transition-all duration-300" style="width: 10%"></div>
+            </div>
+
+            <div class="bg-rose-50 border-4 border-rose-200 rounded-3xl p-4 mb-5 flex items-center gap-4">
+                <div id="bimo-quiz" class="w-20 h-20 md:w-24 md:h-24 shrink-0"></div>
+                <div>
+                    <p id="a8-question" class="text-2xl md:text-3xl font-extrabold text-slate-800">Memuat pertanyaan...</p>
+                    <button onclick="repeatSpeech()" class="mt-2 bg-rose-500 text-white font-bold px-4 py-1 rounded-full text-sm">🔊 Dengar Pertanyaan Lagi</button>
+                </div>
+            </div>
+
+            <div id="a8-options" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
+        </section>
+
+        <!-- =========================================================
+             HALAMAN LAPORAN HASIL BELAJAR (KHUSUS GURU)
+        ========================================================== -->
+        <section id="screen-report" class="hidden w-full max-w-5xl bg-white rounded-3xl shadow-2xl border-8 border-teal-400 p-5 md:p-8 animate-pop">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b-4 border-teal-100 pb-3 mb-4">
+                <div>
+                    <h2 class="text-2xl md:text-3xl font-extrabold text-teal-800">📋 Laporan Hasil Belajar PAUD</h2>
+                    <p class="text-sm font-bold text-slate-500">Tema: Tanaman dan Lingkungan (Usia 5–6 Tahun)</p>
+                </div>
+                <div class="text-right text-sm font-bold text-slate-600">
+                    <p id="rep-date">-</p>
+                    <p>Lama Bermain: <span id="rep-duration" class="text-teal-700">0 menit</span></p>
+                </div>
+            </div>
+
+            <!-- Input Nama Anak -->
+            <div class="mb-4 bg-slate-50 p-3 rounded-2xl border-2 border-slate-200 flex flex-col sm:flex-row sm:items-center gap-3">
+                <label class="font-bold text-slate-700 shrink-0">Nama Anak:</label>
+                <input type="text" id="rep-child-name" placeholder="Ketik nama peserta didik..." oninput="state.childName = this.value"
+                    class="flex-grow font-bold text-lg text-teal-900 bg-white border-2 border-teal-300 rounded-xl px-4 py-1.5 focus:outline-none">
+            </div>
+
+            <!-- Tabel Ringkasan Statistik Nyata -->
+            <div class="overflow-x-auto mb-4">
+                <table class="w-full text-left border-collapse border-2 border-teal-200 rounded-xl overflow-hidden text-sm md:text-base">
+                    <thead class="bg-teal-600 text-white">
+                        <tr>
+                            <th class="p-3">Kegiatan Selesai</th>
+                            <th class="p-3">Pertanyaan Dicoba</th>
+                            <th class="p-3">Jawaban Benar</th>
+                            <th class="p-3">Total Percobaan</th>
+                            <th class="p-3">Bintang Diperoleh</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-teal-50/40 font-extrabold text-slate-800">
+                        <tr>
+                            <td class="p-3 border-t border-teal-200" id="rep-done">0 / 8 Kegiatan</td>
+                            <td class="p-3 border-t border-teal-200" id="rep-q-tried">0</td>
+                            <td class="p-3 border-t border-teal-200 text-emerald-700" id="rep-correct">0</td>
+                            <td class="p-3 border-t border-teal-200" id="rep-attempts">0</td>
+                            <td class="p-3 border-t border-teal-200 text-amber-600">⭐ <span id="rep-stars">0</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Materi yang Sudah Dikerjakan & Perlu Distimulasi -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-3.5">
+                    <p class="text-sm font-extrabold text-emerald-800 mb-1">✅ Materi yang Sudah Dikerjakan:</p>
+                    <p id="rep-completed-list" class="text-sm font-bold text-emerald-700">Belum ada kegiatan yang diselesaikan.</p>
+                </div>
+                <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-3.5">
+                    <p class="text-sm font-extrabold text-amber-800 mb-1">🌱 Materi yang Perlu Diulang / Distimulasi:</p>
+                    <p id="rep-stimulate-list" class="text-sm font-bold text-amber-700">Belum ada catatan pengulangan.</p>
+                </div>
+            </div>
+
+            <!-- Ringkasan Pengamatan Sederhana -->
+            <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-4 mb-5">
+                <p class="text-sm font-extrabold text-sky-900 mb-1">📝 Ringkasan Pengamatan Guru:</p>
+                <p id="rep-observation" class="text-sm md:text-base font-semibold text-slate-700">
+                    Catatan pengamatan akan muncul secara otomatis berdasarkan aktivitas bermain yang dilakukan anak.
+                </p>
+            </div>
+
+            <!-- 4 Tombol Utama Laporan -->
+            <div class="flex flex-wrap justify-center gap-3 no-print">
+                <button onclick="window.print()" class="btn-3d bg-blue-600 hover:bg-blue-700 text-white font-bold px-5 py-2.5 rounded-2xl">
+                    🖨️ CETAK LAPORAN
+                </button>
+                <button onclick="downloadReportCSV()" class="btn-3d bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-5 py-2.5 rounded-2xl">
+                    💾 UNDUH LAPORAN CSV
+                </button>
+                <button onclick="openModal('modal-reset')" class="btn-3d bg-rose-500 hover:bg-rose-600 text-white font-bold px-5 py-2.5 rounded-2xl">
+                    🔄 ULANGI PERMAINAN
+                </button>
+                <button onclick="navigateTo('menu')" class="btn-3d bg-slate-600 hover:bg-slate-700 text-white font-bold px-5 py-2.5 rounded-2xl">
+                    🏡 KEMBALI KE MENU UTAMA
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =========================================================
+         POPUP UMPAN BALIK POSITIF BIMO & BINTANG
+    ========================================================== -->
+    <div id="feedback-overlay" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div id="feedback-card" class="bg-white rounded-3xl border-8 border-amber-400 p-7 max-w-md w-full text-center shadow-2xl animate-pop">
+            <div id="feedback-icon" class="text-7xl mb-2 animate-star">⭐</div>
+            <div id="bimo-feedback" class="w-24 h-24 mx-auto mb-2"></div>
+            <h3 id="feedback-title" class="text-3xl font-extrabold text-emerald-600">Hebat! Kamu mendapatkan bintang!</h3>
+            <p id="feedback-msg" class="text-lg font-bold text-slate-700 mt-1">Bagus sekali, kamu sudah membantu Bimo!</p>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         MODAL PANDUAN BERMAIN & GURU
+    ========================================================== -->
+    <div id="modal-guide" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl border-8 border-emerald-400 p-6 md:p-8 max-w-2xl w-full shadow-2xl animate-pop max-h-[90vh] overflow-y-auto">
+            <h3 class="text-2xl md:text-3xl font-extrabold text-emerald-700 mb-3">📖 Panduan Guru & Cara Bermain</h3>
+            <ul class="space-y-2 text-sm md:text-base font-semibold text-slate-700">
+                <li>🖥️ <b>Tampilan Proyektor:</b> Tekan tombol <b>F11</b> pada keyboard laptop agar layar penuh 16:9.</li>
+                <li>🎯 <b>Cara Interaksi:</b> Mendukung <b>Drag & Drop</b> dengan mouse maupun <b>Klik Ganda (Pilih lalu Klik Tujuan)</b> untuk layar sentuh.</li>
+                <li>🎚️ <b>Pengaturan Kesulitan:</b> Guru dapat memilih tingkat <b>Mudah (2 pilihan)</b>, <b>Sedang (3 pilihan)</b>, atau <b>Menantang (4 pilihan)</b> melalui tombol <b>⚙️ Guru</b>.</li>
+                <li>🔊 <b>Narasi & Musik:</b> Gunakan tombol <b>Ulangi</b> untuk memutar ulang suara Bimo, serta atur volume musik di menu Guru.</li>
+                <li>🌱 <b>Kegiatan Nyata di Kelas:</b> Setelah bermain, ajak anak mengamati tanaman di halaman sekolah, menanam biji kacang hijau, menyiram tanaman, dan memilah sampah.</li>
+            </ul>
+            <div class="mt-5 text-center">
+                <button onclick="closeModal('modal-guide')" class="btn-3d bg-emerald-600 text-white font-bold text-lg px-8 py-2.5 rounded-2xl">
+                    Mengerti, Ayo Mulai! 🌿
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         MODAL KONTROL & PENGATURAN GURU
+    ========================================================== -->
+    <div id="modal-teacher" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl border-8 border-amber-400 p-6 max-w-lg w-full shadow-2xl animate-pop">
+            <h3 class="text-2xl font-extrabold text-amber-700 mb-4">⚙️ Panel Kontrol Guru</h3>
+            
+            <div class="space-y-4 text-sm font-bold text-slate-700">
+                <div>
+                    <label class="block mb-1">Nama Anak:</label>
+                    <input type="text" id="ctrl-child-name" placeholder="Masukkan nama anak..." oninput="state.childName = this.value; document.getElementById('rep-child-name').value = this.value;"
+                        class="w-full border-2 border-slate-300 rounded-xl px-3 py-2">
+                </div>
+
+                <div>
+                    <label class="block mb-1">Tingkat Kesulitan Kuis & Tantangan:</label>
+                    <div class="grid grid-cols-3 gap-2">
+                        <button onclick="setDifficulty('mudah')" id="diff-mudah" class="py-2 rounded-xl border-2 border-slate-300 bg-slate-100">Mudah (2 Opsi)</button>
+                        <button onclick="setDifficulty('sedang')" id="diff-sedang" class="py-2 rounded-xl border-2 border-amber-500 bg-amber-100 text-amber-900">Sedang (3 Opsi)</button>
+                        <button onclick="setDifficulty('menantang')" id="diff-menantang" class="py-2 rounded-xl border-2 border-slate-300 bg-slate-100">Menantang (4 Opsi)</button>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block mb-1">Volume Efek & Musik: <span id="vol-label">70%</span></label>
+                    <input type="range" min="10" max="100" value="70" oninput="state.volume = this.value / 100; document.getElementById('vol-label').textContent = this.value + '%';" class="w-full">
+                </div>
+
+                <div class="flex items-center justify-between bg-slate-100 p-3 rounded-xl">
+                    <span>Efek Suara Interaktif:</span>
+                    <button onclick="state.sfxOn = !state.sfxOn; this.textContent = state.sfxOn ? 'AKTIF' : 'NONAKTIF';" class="bg-emerald-600 text-white px-4 py-1 rounded-lg">
+                        AKTIF
+                    </button>
+                </div>
+            </div>
+
+            <div class="mt-6 flex justify-between gap-3">
+                <button onclick="closeModal('modal-teacher'); openModal('modal-guide');" class="btn-3d bg-sky-500 text-white font-bold px-4 py-2 rounded-xl text-sm">
+                    📖 Panduan Lengkap
+                </button>
+                <button onclick="closeModal('modal-teacher')" class="btn-3d bg-amber-500 text-white font-bold px-6 py-2 rounded-xl">
+                    Simpan & Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         MODAL KONFIRMASI ULANGI PERMAINAN (PENGGANTI CONFIRM())
+    ========================================================== -->
+    <div id="modal-reset" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl border-8 border-rose-400 p-6 max-w-md w-full text-center shadow-2xl animate-pop">
+            <div class="text-5xl mb-2">🔄</div>
+            <h3 class="text-2xl font-extrabold text-rose-700">Ulangi Permainan dari Awal?</h3>
+            <p class="text-slate-600 font-semibold mt-2 text-sm">Catatan aktivitas, bintang, dan waktu bermain akan diatur ulang untuk peserta didik berikutnya.</p>
+            <div class="flex justify-center gap-3 mt-5">
+                <button onclick="closeModal('modal-reset')" class="btn-3d bg-slate-400 text-white font-bold px-5 py-2 rounded-xl">Batal</button>
+                <button onclick="resetAllProgress()" class="btn-3d bg-rose-600 text-white font-bold px-5 py-2 rounded-xl">Ya, Ulangi</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         LOGIKA JAVASCRIPT LENGKAP
+    ========================================================== -->
+    <script>
+        /* =========================================================
+           1. KARAKTER BIMO SI BERUANG (SVG LOKAL)
+        ========================================================== */
+        function getBimoSVG(mood = 'happy') {
+            let mouth = '<path d="M88 118 Q100 132 112 118" fill="none" stroke="#3E2723" stroke-width="4" stroke-linecap="round"/>';
+            if (mood === 'excited') {
+                mouth = '<path d="M85 115 Q100 138 115 115 Z" fill="#E53935" stroke="#3E2723" stroke-width="3"/>';
+            } else if (mood === 'encourage') {
+                mouth = '<ellipse cx="100" cy="122" rx="8" ry="6" fill="#E53935" stroke="#3E2723" stroke-width="3"/>';
+            }
+
+            return `
+            <svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-md">
+                <circle cx="52" cy="52" r="24" fill="#8D6E63" stroke="#4E342E" stroke-width="4"/>
+                <circle cx="52" cy="52" r="13" fill="#FFCCBC"/>
+                <circle cx="148" cy="52" r="24" fill="#8D6E63" stroke="#4E342E" stroke-width="4"/>
+                <circle cx="148" cy="52" r="13" fill="#FFCCBC"/>
+                <!-- Baju Tukang Kebun Hijau -->
+                <path d="M55 155 Q100 140 145 155 L155 190 L45 190 Z" fill="#22C55E" stroke="#15803D" stroke-width="4"/>
+                <path d="M62 148 Q100 165 138 148" fill="none" stroke="#FACC15" stroke-width="10" stroke-linecap="round"/>
+                <!-- Kepala -->
+                <circle cx="100" cy="98" r="58" fill="#8D6E63" stroke="#4E342E" stroke-width="4"/>
+                <!-- Topi Kebun -->
+                <ellipse cx="100" cy="44" rx="56" ry="12" fill="#FBBF24" stroke="#B45309" stroke-width="3"/>
+                <path d="M68 44 Q100 14 132 44 Z" fill="#F59E0B" stroke="#B45309" stroke-width="3"/>
+                <!-- Moncong -->
+                <ellipse cx="100" cy="114" rx="26" ry="20" fill="#FFE0B2"/>
+                <ellipse cx="100" cy="105" rx="10" ry="7" fill="#3E2723"/>
+                <circle cx="78" cy="90" r="7" fill="#212121"/>
+                <circle cx="80" cy="88" r="2.5" fill="#FFF"/>
+                <circle cx="122" cy="90" r="7" fill="#212121"/>
+                <circle cx="124" cy="88" r="2.5" fill="#FFF"/>
+                <circle cx="65" cy="105" r="8" fill="#FF8A80" opacity="0.6"/>
+                <circle cx="135" cy="105" r="8" fill="#FF8A80" opacity="0.6"/>
+                ${mouth}
+            </svg>`;
+        }
+
+        /* =========================================================
+           2. STATE APLIKASI & PENCATATAN DATA NYATA
+        ========================================================== */
+        const state = {
+            childName: '',
+            startTime: Date.now(),
+            stars: 0,
+            questionsTried: 0,
+            correctCount: 0,
+            totalAttempts: 0,
+            difficulty: 'sedang', // 'mudah', 'sedang', 'menantang'
+            narrationOn: true,
+            musicOn: false,
+            sfxOn: true,
+            volume: 0.7,
+            lastSpoken: 'Halo, teman-teman! Selamat datang di Taman Hijau! Namaku Bimo. Hari ini kita akan berpetualang mengenal tanaman, bermain, dan belajar menjaga lingkungan. Ayo, kita mulai!',
+            completed: {
+                act1: false, act2: false, act3: false, act4: false,
+                act5: false, act6: false, act7: false, act8: false
+            },
+            needsStimulation: new Set()
+        };
+
+        const ACTIVITY_LABELS = {
+            act1: 'Mengenal Jenis-Jenis Tanaman',
+            act2: 'Mengenal Bagian-Bagian Tanaman',
+            act3: 'Kebutuhan Tanaman',
+            act4: 'Urutan Pertumbuhan Tanaman',
+            act5: 'Manfaat Tanaman',
+            act6: 'Merawat Tanaman',
+            act7: 'Menjaga Kebersihan Lingkungan',
+            act8: 'Kuis dan Permainan Bintang'
+        };
+
+        /* =========================================================
+           3. AUDIO ENGINE LOKAL (WEB AUDIO API & SPEECH SYNTHESIS)
+        ========================================================== */
+        let audioCtx = null;
+        let bgmTimer = null;
+
+        function ensureAudio() {
+            if (!audioCtx) {
+                const Ctx = window.AudioContext || window.webkitAudioContext;
+                if (Ctx) audioCtx = new Ctx();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+        }
+
+        function playTone(freqs, type = 'triangle', stepTime = 0.09, volScale = 0.22) {
+            if (!state.sfxOn) return;
+            try {
+                ensureAudio();
+                if (!audioCtx) return;
+                freqs.forEach((f, idx) => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = type;
+                    osc.frequency.setValueAtTime(f, audioCtx.currentTime + idx * stepTime);
+                    gain.gain.setValueAtTime(volScale * state.volume, audioCtx.currentTime + idx * stepTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + idx * stepTime + 0.3);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(audioCtx.currentTime + idx * stepTime);
+                    osc.stop(audioCtx.currentTime + idx * stepTime + 0.3);
+                });
+            } catch (e) {}
+        }
+
+        function playSuccessSFX() { playTone([523.25, 659.25, 783.99, 1046.50], 'triangle', 0.08, 0.25); }
+        function playGrowSFX() { playTone([392.00, 493.88, 587.33, 783.99], 'sine', 0.1, 0.25); }
+        function playGentleWrongSFX() { playTone([392.00, 349.23], 'sine', 0.14, 0.16); }
+
+        function toggleMusic() {
+            ensureAudio();
+            state.musicOn = !state.musicOn;
+            document.getElementById('btn-music').textContent = state.musicOn ? '🎶 Musik: ON' : '🔇 Musik: OFF';
+
+            if (state.musicOn) {
+                const melody = [261.63, 329.63, 392.00, 329.63, 293.66, 349.23, 440.00, 349.23];
+                let step = 0;
+                bgmTimer = setInterval(() => {
+                    if (!state.musicOn || !audioCtx) return;
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(melody[step % melody.length], audioCtx.currentTime);
+                    gain.gain.setValueAtTime(0.04 * state.volume, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.36);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.36);
+                    step++;
+                }, 460);
+            } else if (bgmTimer) {
+                clearInterval(bgmTimer);
+                bgmTimer = null;
+            }
+        }
+
+        function toggleNarration() {
+            state.narrationOn = !state.narrationOn;
+            document.getElementById('btn-narration').textContent = state.narrationOn ? '🗣️ Suara: ON' : '🔇 Suara: OFF';
+            if (!state.narrationOn && 'speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+        }
+
+        function speak(text) {
+            state.lastSpoken = text;
+            if (!state.narrationOn) return;
+            try {
+                if ('speechSynthesis' in window) {
+                    window.speechSynthesis.cancel();
+                    const u = new SpeechSynthesisUtterance(text);
+                    u.lang = 'id-ID';
+                    u.rate = 0.9;
+                    u.pitch = 1.15;
+                    u.volume = state.volume;
+                    window.speechSynthesis.speak(u);
+                }
+            } catch (e) {}
+        }
+
+        function repeatSpeech() {
+            speak(state.lastSpoken);
+        }
+
+        /* =========================================================
+           4. NAVIGASI, PENGATURAN GURU & UMPAN BALIK POSITIF
+        ========================================================== */
+        const ALL_SCREENS = ['splash', 'menu', 'act1', 'act2', 'act3', 'act4', 'act5', 'act6', 'act7', 'act8', 'report'];
+
+        function navigateTo(screen) {
+            ensureAudio();
+            ALL_SCREENS.forEach(s => {
+                const el = document.getElementById('screen-' + s);
+                if (el) el.classList.add('hidden');
+            });
+            const target = document.getElementById('screen-' + screen);
+            if (target) target.classList.remove('hidden');
+
+            updateHeaderUI();
+            if (screen === 'report') renderReportScreen();
+        }
+
+        function startAdventure() {
+            ensureAudio();
+            if (!state.musicOn) toggleMusic();
+            speak('Halo, teman-teman! Selamat datang di Taman Hijau! Namaku Bimo. Hari ini kita akan berpetualang mengenal tanaman, bermain, dan belajar menjaga lingkungan. Ayo, kita mulai!');
+            navigateTo('menu');
+        }
+
+        function setDifficulty(level) {
+            state.difficulty = level;
+            ['mudah', 'sedang', 'menantang'].forEach(l => {
+                const btn = document.getElementById('diff-' + l);
+                if (btn) {
+                    btn.className = l === level
+                        ? 'py-2 rounded-xl border-2 border-amber-500 bg-amber-100 text-amber-900'
+                        : 'py-2 rounded-xl border-2 border-slate-300 bg-slate-100';
+                }
+            });
+            const labelMap = { mudah: 'Level: Mudah', sedang: 'Level: Sedang', menantang: 'Level: Menantang' };
+            document.getElementById('header-diff-badge').textContent = labelMap[level];
+        }
+
+        function updateHeaderUI() {
+            document.getElementById('header-stars').textContent = state.stars;
+            Object.keys(state.completed).forEach(k => {
+                const badge = document.getElementById('done-' + k);
+                if (badge) {
+                    if (state.completed[k]) badge.classList.remove('hidden');
+                    else badge.classList.add('hidden');
+                }
+            });
+        }
+
+        function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+        function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+        function showFeedback(isSuccess, title, msg, nextFn) {
+            const overlay = document.getElementById('feedback-overlay');
+            const card = document.getElementById('feedback-card');
+            const icon = document.getElementById('feedback-icon');
+            const titleEl = document.getElementById('feedback-title');
+            const msgEl = document.getElementById('feedback-msg');
+            const bimo = document.getElementById('bimo-feedback');
+
+            overlay.classList.remove('hidden');
+
+            if (isSuccess) {
+                playSuccessSFX();
+                card.className = 'bg-white rounded-3xl border-8 border-amber-400 p-7 max-w-md w-full text-center shadow-2xl animate-pop';
+                icon.textContent = '⭐';
+                icon.className = 'text-7xl mb-2 animate-star';
+                bimo.innerHTML = getBimoSVG('excited');
+                titleEl.className = 'text-3xl font-extrabold text-emerald-600';
+            } else {
+                playGentleWrongSFX();
+                card.className = 'bg-white rounded-3xl border-8 border-sky-400 p-7 max-w-md w-full text-center shadow-2xl animate-shake';
+                icon.textContent = '🐻';
+                icon.className = 'text-6xl mb-2';
+                bimo.innerHTML = getBimoSVG('encourage');
+                titleEl.className = 'text-2xl md:text-3xl font-extrabold text-sky-600';
+            }
+
+            titleEl.textContent = title;
+            msgEl.textContent = msg;
+            speak(title + ' ' + msg);
+
+            setTimeout(() => {
+                overlay.classList.add('hidden');
+                if (nextFn) nextFn();
+            }, isSuccess ? 1750 : 1550);
+        }
+
+        /* =========================================================
+           5. KEGIATAN 1: MENGENAL JENIS-JENIS TANAMAN
+        ========================================================== */
+        const PLANTS_CATALOG = [
+            // Buah
+            { name: 'Mangga', group: 'buah', groupLabel: 'Tanaman Buah', emoji: '🥭', desc: 'Ini adalah tanaman mangga. Pohon mangga memiliki batang yang kuat, daun hijau, dan buah mangga yang manis.' },
+            { name: 'Pisang', group: 'buah', groupLabel: 'Tanaman Buah', emoji: '🍌', desc: 'Ini adalah pohon pisang. Daunnya lebar dan buah pisangnya berwarna kuning saat matang.' },
+            { name: 'Jeruk', group: 'buah', groupLabel: 'Tanaman Buah', emoji: '🍊', desc: 'Ini adalah tanaman jeruk. Buah jeruk rasanya segar dan kaya vitamin C.' },
+            { name: 'Pepaya', group: 'buah', groupLabel: 'Tanaman Buah', emoji: '🍈', desc: 'Ini adalah tanaman pepaya. Buah pepaya dagingnya lembut berwarna oranye dan berbiji banyak.' },
+            { name: 'Jambu', group: 'buah', groupLabel: 'Tanaman Buah', emoji: '🍐', desc: 'Ini adalah tanaman jambu. Pohon jambu menghasilkan buah jambu yang renyah dan segar.' },
+            // Sayur
+            { name: 'Wortel', group: 'sayur', groupLabel: 'Tanaman Sayur', emoji: '🥕', desc: 'Ini adalah wortel. Wortel berwarna oranye, tumbuh di dalam tanah, dan baik untuk kesehatan mata.' },
+            { name: 'Bayam', group: 'sayur', groupLabel: 'Tanaman Sayur', emoji: '🥬', desc: 'Ini adalah sayur bayam. Daunnya berwarna hijau dan membuat tubuh kita kuat.' },
+            { name: 'Tomat', group: 'sayur', groupLabel: 'Tanaman Sayur', emoji: '🍅', desc: 'Ini adalah tanaman tomat. Buahnya bulat berwarna merah dan segar.' },
+            { name: 'Kangkung', group: 'sayur', groupLabel: 'Tanaman Sayur', emoji: '🌿', desc: 'Ini adalah sayur kangkung. Batang dan daunnya hijau segar untuk dimasak menjadi sayur.' },
+            { name: 'Terong', group: 'sayur', groupLabel: 'Tanaman Sayur', emoji: '🍆', desc: 'Ini adalah tanaman terong. Buahnya berwarna ungu mengkilap.' },
+            // Bunga
+            { name: 'Mawar', group: 'bunga', groupLabel: 'Tanaman Bunga', emoji: '🌹', desc: 'Ini adalah bunga mawar. Kelopaknya indah berwarna merah dan baunya harum.' },
+            { name: 'Melati', group: 'bunga', groupLabel: 'Tanaman Bunga', emoji: '🌼', desc: 'Ini adalah bunga melati. Bunganya kecil berwarna putih bersih dan harum sekali.' },
+            { name: 'Matahari', group: 'bunga', groupLabel: 'Tanaman Bunga', emoji: '🌻', desc: 'Ini adalah bunga matahari. Kelopaknya kuning cerah dan selalu menghadap ke arah matahari.' },
+            { name: 'Anggrek', group: 'bunga', groupLabel: 'Tanaman Bunga', emoji: '🌸', desc: 'Ini adalah bunga anggrek. Bentuk bunganya cantik dan sering menempel di batang pohon.' },
+            { name: 'Kembang Sepatu', group: 'bunga', groupLabel: 'Tanaman Bunga', emoji: '🌺', desc: 'Ini adalah bunga kembang sepatu. Bunganya besar, cerah, dan disukai kupu-kupu.' },
+            // Obat & Bumbu
+            { name: 'Jahe', group: 'obat', groupLabel: 'Tanaman Obat & Bumbu', emoji: '🫚', desc: 'Ini adalah jahe. Akar jahe menghangatkan badan dan digunakan sebagai bumbu dapur.' },
+            { name: 'Kunyit', group: 'obat', groupLabel: 'Tanaman Obat & Bumbu', emoji: '🟡', desc: 'Ini adalah kunyit. Kunyit berwarna kuning cerah dan bermanfaat sebagai jamu tradisional.' },
+            { name: 'Lidah Buaya', group: 'obat', groupLabel: 'Tanaman Obat & Bumbu', emoji: '🌵', desc: 'Ini adalah lidah buaya. Daunnya tebal berisi gel sejuk yang baik untuk rambut dan kulit.' },
+            { name: 'Serai', group: 'obat', groupLabel: 'Tanaman Obat & Bumbu', emoji: '🌾', desc: 'Ini adalah tanaman serai. Batangnya beraroma wangi untuk bumbu masakan dan minuman hangat.' }
+        ];
+
+        let selectedSortPlant = null;
+        let a1SortedCount = 0;
+
+        function openActivity1() {
+            navigateTo('act1');
+            setAct1Tab('explore');
+            filterPlantGroup('buah');
+        }
+
+        function setAct1Tab(tab) {
+            document.getElementById('a1-explore-view').classList.toggle('hidden', tab !== 'explore');
+            document.getElementById('a1-sort-view').classList.toggle('hidden', tab !== 'sort');
+            if (tab === 'sort') initAct1SortGame();
+        }
+
+        function filterPlantGroup(grp) {
+            document.querySelectorAll('.plant-grp-btn').forEach(btn => {
+                btn.className = btn.dataset.grp === grp
+                    ? 'plant-grp-btn px-4 py-1.5 rounded-2xl font-extrabold text-sm bg-green-600 text-white shadow'
+                    : 'plant-grp-btn px-4 py-1.5 rounded-2xl font-extrabold text-sm bg-slate-200 text-slate-700';
+            });
+
+            const list = PLANTS_CATALOG.filter(p => p.group === grp);
+            const container = document.getElementById('a1-plant-list');
+            container.innerHTML = '';
+
+            list.forEach(p => {
+                const card = document.createElement('button');
+                card.className = 'card-tile bg-white rounded-2xl p-3 flex flex-col items-center text-center';
+                card.innerHTML = `<span class="text-5xl mb-1">${p.emoji}</span><span class="font-extrabold text-slate-800">${p.name}</span>`;
+                card.onclick = () => showPlantSpotlight(p);
+                container.appendChild(card);
+            });
+
+            if (list[0]) showPlantSpotlight(list[0]);
+        }
+
+        function showPlantSpotlight(p) {
+            document.getElementById('a1-spot-emoji').textContent = p.emoji;
+            document.getElementById('a1-spot-group').textContent = p.groupLabel;
+            document.getElementById('a1-spot-name').textContent = p.name;
+            document.getElementById('a1-spot-desc').textContent = p.desc;
+            speak(p.desc);
+        }
+
+        function initAct1SortGame() {
+            a1SortedCount = 0;
+            selectedSortPlant = null;
+            document.getElementById('a1-sort-count').textContent = '0/6';
+            document.querySelectorAll('#a1-sort-view .bucket-items').forEach(el => el.innerHTML = '');
+
+            const sample = [
+                PLANTS_CATALOG.find(p => p.name === 'Mangga'),
+                PLANTS_CATALOG.find(p => p.name === 'Wortel'),
+                PLANTS_CATALOG.find(p => p.name === 'Mawar'),
+                PLANTS_CATALOG.find(p => p.name === 'Jahe'),
+                PLANTS_CATALOG.find(p => p.name === 'Pisang'),
+                PLANTS_CATALOG.find(p => p.name === 'Tomat')
+            ].sort(() => Math.random() - 0.5);
+
+            const pool = document.getElementById('a1-sort-items');
+            pool.innerHTML = '';
+
+            sample.forEach(item => {
+                const el = document.createElement('div');
+                el.id = 'sort-plant-' + item.name;
+                el.draggable = true;
+                el.className = 'draggable-item btn-3d bg-white px-4 py-2 rounded-2xl flex items-center gap-2 font-extrabold text-lg';
+                el.innerHTML = `<span class="text-3xl">${item.emoji}</span><span>${item.name}</span>`;
+
+                el.addEventListener('dragstart', e => {
+                    e.dataTransfer.setData('text/plain', JSON.stringify(item));
+                    selectedSortPlant = item;
+                });
+
+                el.addEventListener('click', () => {
+                    if (el.dataset.done === 'true') return;
+                    document.querySelectorAll('#a1-sort-items > div').forEach(x => x.classList.remove('ring-4', 'ring-blue-500'));
+                    selectedSortPlant = item;
+                    el.classList.add('ring-4', 'ring-blue-500');
+                    speak(item.name);
+                });
+
+                pool.appendChild(el);
+            });
+
+            document.querySelectorAll('#a1-sort-view .drop-zone').forEach(zone => {
+                zone.ondragover = e => { e.preventDefault(); zone.classList.add('drag-over'); };
+                zone.ondragleave = () => zone.classList.remove('drag-over');
+                zone.ondrop = e => {
+                    e.preventDefault();
+                    zone.classList.remove('drag-over');
+                    const data = e.dataTransfer.getData('text/plain');
+                    const item = data ? JSON.parse(data) : selectedSortPlant;
+                    if (item) validatePlantBucket(item, zone.dataset.targetGrp);
+                };
+            });
+
+            speak('Ayo kelompokkan gambar tanaman ke dalam kotak kelompok yang sesuai!');
+        }
+
+        function clickPlantBucket(targetGrp) {
+            if (selectedSortPlant) {
+                validatePlantBucket(selectedSortPlant, targetGrp);
+            } else {
+                speak('Pilih dulu gambar tanaman di atas ya!');
+            }
+        }
+
+        function validatePlantBucket(item, targetGrp) {
+            const el = document.getElementById('sort-plant-' + item.name);
+            if (!el || el.dataset.done === 'true') return;
+
+            state.totalAttempts += 1;
+            state.questionsTried += 1;
+
+            if (item.group === targetGrp) {
+                el.dataset.done = 'true';
+                el.classList.add('hidden');
+                const bucket = document.querySelector(`#a1-sort-view .drop-zone[data-target-grp="${targetGrp}"] .bucket-items`);
+                bucket.innerHTML += `<span>${item.emoji}</span>`;
+
+                selectedSortPlant = null;
+                a1SortedCount++;
+                state.stars += 1;
+                state.correctCount += 1;
+                updateHeaderUI();
+                document.getElementById('a1-sort-count').textContent = `${a1SortedCount}/6`;
+                playSuccessSFX();
+                speak(`Benar! ${item.name} termasuk ${item.groupLabel}.`);
+
+                if (a1SortedCount === 6) {
+                    state.completed.act1 = true;
+                    updateHeaderUI();
+                    showFeedback(true, 'Hebat! Kamu mendapatkan bintang!', 'Semua tanaman sudah dikelompokkan dengan benar!', () => {
+                        navigateTo('menu');
+                    });
+                }
+            } else {
+                state.needsStimulation.add(ACTIVITY_LABELS.act1);
+                playGentleWrongSFX();
+                speak(`Tidak apa-apa, ayo kita coba kelompok lain untuk ${item.name}!`);
+            }
+        }
+
+        /* =========================================================
+           6. KEGIATAN 2: MENGENAL BAGIAN-BAGIAN TANAMAN
+        ========================================================== */
+        const PLANT_PARTS = [
+            { id: 'akar', name: 'Akar', emoji: '🌱', desc: 'Akar membantu tanaman menyerap air dan mencengkeram tanah.' },
+            { id: 'batang', name: 'Batang', emoji: '🎋', desc: 'Batang menopang tanaman dan membantu menyalurkan air.' },
+            { id: 'daun', name: 'Daun', emoji: '🍃', desc: 'Daun membantu tanaman membuat makanan dengan bantuan cahaya matahari.' },
+            { id: 'bunga', name: 'Bunga', emoji: '🌻', desc: 'Bunga merupakan bagian tanaman yang dapat berkembang menjadi buah pada jenis tanaman tertentu.' },
+            { id: 'buah', name: 'Buah', emoji: '🍎', desc: 'Buah dapat melindungi biji di dalamnya.' },
+            { id: 'biji', name: 'Biji', emoji: '🌰', desc: 'Biji dapat tumbuh menjadi tanaman baru jika mendapatkan kondisi yang sesuai.' }
+        ];
+
+        let a2Solved = 0;
+
+        function openActivity2() {
+            a2Solved = 0;
+            navigateTo('act2');
+            document.getElementById('a2-progress').textContent = '0 / 6 Terpasang';
+            const grid = document.getElementById('a2-parts-grid');
+            grid.innerHTML = '';
+
+            PLANT_PARTS.forEach(part => {
+                const btn = document.createElement('button');
+                btn.id = 'a2-btn-' + part.id;
+                btn.className = 'card-tile btn-3d bg-white hover:bg-amber-50 rounded-2xl p-4 flex flex-col items-center text-center';
+                btn.innerHTML = `
+                    <span class="text-4xl mb-1">${part.emoji}</span>
+                    <span class="text-xl font-extrabold text-amber-800">${part.name}</span>
+                    <span class="text-xs font-bold text-slate-500 mt-1">Klik untuk mengenal</span>
+                `;
+                btn.onclick = () => {
+                    document.getElementById('a2-info-box').textContent = `${part.name}: ${part.desc}`;
+                    speak(`${part.name}. ${part.desc}`);
+                    if (!btn.dataset.matched) {
+                        btn.dataset.matched = 'true';
+                        btn.className = 'bg-emerald-100 border-4 border-emerald-500 rounded-2xl p-4 flex flex-col items-center text-center animate-pop';
+                        btn.querySelector('span:last-child').textContent = '✅ Sudah Dikenali';
+                        a2Solved++;
+                        state.stars += 1;
+                        state.correctCount += 1;
+                        state.totalAttempts += 1;
+                        state.questionsTried += 1;
+                        updateHeaderUI();
+                        document.getElementById('a2-progress').textContent = `${a2Solved} / 6 Terpasang`;
+
+                        if (a2Solved === 6) {
+                            state.completed.act2 = true;
+                            updateHeaderUI();
+                            setTimeout(() => {
+                                showFeedback(true, 'Bagus sekali, kamu sudah membantu Bimo!', 'Kamu sudah mengenal semua bagian tanaman!');
+                            }, 1200);
+                        }
+                    }
+                };
+                grid.appendChild(btn);
+            });
+
+            speak('Yuk, bantu Bimo mengenal bagian-bagian tanaman! Klik setiap bagian tanaman untuk mendengarkan fungsinya.');
+        }
+
+        /* =========================================================
+           7. KEGIATAN 3: APA YANG DIBUTUHKAN TANAMAN?
+        ========================================================== */
+        const A3_ITEMS = [
+            { id: 'air', name: 'Air', emoji: '💧', needed: true },
+            { id: 'matahari', name: 'Cahaya Matahari', emoji: '☀️', needed: true },
+            { id: 'udara', name: 'Udara Segar', emoji: '🌬️', needed: true },
+            { id: 'tanah', name: 'Tanah & Nutrisi', emoji: '🪴', needed: true },
+            { id: 'bola', name: 'Bola Mainan', emoji: '⚽', needed: false },
+            { id: 'sepatu', name: 'Sepatu', emoji: '👟', needed: false }
+        ];
+
+        let a3Found = 0;
+        let selectedA3Item = null;
+
+        function openActivity3() {
+            a3Found = 0;
+            selectedA3Item = null;
+            navigateTo('act3');
+            document.getElementById('a3-progress').textContent = '0 / 4 Kebutuhan';
+            document.getElementById('a3-plant-visual').textContent = '🥀';
+            document.getElementById('a3-plant-status').textContent = 'Tanaman ini membutuhkan air, cahaya matahari, udara, dan tanah. Ayo bantu!';
+            document.getElementById('a3-given-badges').innerHTML = '';
+
+            const zone = document.getElementById('a3-plant-dropzone');
+            zone.ondragover = e => { e.preventDefault(); zone.classList.add('drag-over'); };
+            zone.ondragleave = () => zone.classList.remove('drag-over');
+            zone.ondrop = e => {
+                e.preventDefault();
+                zone.classList.remove('drag-over');
+                const id = e.dataTransfer.getData('text/plain') || (selectedA3Item && selectedA3Item.id);
+                const obj = A3_ITEMS.find(x => x.id === id);
+                if (obj) applyNeedToPlant(obj);
+            };
+
+            const grid = document.getElementById('a3-choices');
+            grid.innerHTML = '';
+
+            [...A3_ITEMS].sort(() => Math.random() - 0.5).forEach(item => {
+                const el = document.createElement('div');
+                el.id = 'a3-opt-' + item.id;
+                el.draggable = true;
+                el.className = 'draggable-item card-tile btn-3d bg-white rounded-2xl p-4 flex flex-col items-center text-center';
+                el.innerHTML = `<span class="text-5xl mb-1">${item.emoji}</span><span class="font-extrabold text-sm text-slate-800">${item.name}</span>`;
+
+                el.addEventListener('dragstart', e => {
+                    e.dataTransfer.setData('text/plain', item.id);
+                    selectedA3Item = item;
+                });
+
+                el.addEventListener('click', () => {
+                    if (el.dataset.used === 'true') return;
+                    selectedA3Item = item;
+                    applyNeedToPlant(item);
+                });
+
+                grid.appendChild(el);
+            });
+
+            speak('Tanaman membutuhkan air dan cahaya matahari agar dapat tumbuh. Yuk, bantu tanaman ini!');
+        }
+
+        function handleA3ClickTarget() {
+            if (selectedA3Item) applyNeedToPlant(selectedA3Item);
+        }
+
+        function applyNeedToPlant(item) {
+            const el = document.getElementById('a3-opt-' + item.id);
+            if (!el || el.dataset.used === 'true') return;
+
+            state.totalAttempts += 1;
+            state.questionsTried += 1;
+
+            if (item.needed) {
+                el.dataset.used = 'true';
+                el.className = 'bg-emerald-100 border-2 border-emerald-400 rounded-2xl p-4 flex flex-col items-center text-center opacity-50';
+                a3Found++;
+                state.stars += 1;
+                state.correctCount += 1;
+                updateHeaderUI();
+
+                document.getElementById('a3-progress').textContent = `${a3Found} / 4 Kebutuhan`;
+                document.getElementById('a3-given-badges').innerHTML += `<span class="bg-emerald-600 text-white px-3 py-1 rounded-full text-xs font-bold">${item.emoji} ${item.name}</span>`;
+
+                const stages = ['🥀', '🌱', '🌿', '🪴', '🌻'];
+                document.getElementById('a3-plant-visual').textContent = stages[a3Found];
+                playGrowSFX();
+                speak(`Bagus! Tanaman mendapatkan ${item.name}.`);
+
+                if (a3Found === 4) {
+                    state.completed.act3 = true;
+                    updateHeaderUI();
+                    document.getElementById('a3-plant-status').textContent = 'Hore! Tanaman tumbuh subur dan berbunga indah!';
+                    setTimeout(() => {
+                        showFeedback(true, 'Hebat! Kamu mendapatkan bintang!', 'Tanaman sekarang tumbuh sehat dan segar!');
+                    }, 900);
+                }
+            } else {
+                state.needsStimulation.add(ACTIVITY_LABELS.act3);
+                playGentleWrongSFX();
+                speak(`Tidak apa-apa, ayo kita coba bersama! ${item.name} adalah benda untuk bermain atau dipakai, bukan kebutuhan tanaman.`);
+            }
+        }
+
+        /* =========================================================
+           8. KEGIATAN 4: PETUALANGAN PERTUMBUHAN TANAMAN
+        ========================================================== */
+        const GROWTH_STAGES = [
+            { step: 1, title: '1. Biji', emoji: '🌰', desc: 'Biji ditanam di dalam tanah.' },
+            { step: 2, title: '2. Berkecambah', emoji: '🫘', desc: 'Biji mulai berkecambah dan muncul akar kecil.' },
+            { step: 3, title: '3. Tunas Kecil', emoji: '🌱', desc: 'Tunas hijau mulai muncul dari tanah.' },
+            { step: 4, title: '4. Tumbuh Besar', emoji: '🌿', desc: 'Batang dan daun bertambah besar dan tinggi.' },
+            { step: 5, title: '5. Berbunga & Berbuah', emoji: '🌳', desc: 'Tanaman dewasa menghasilkan bunga dan buah.' }
+        ];
+
+        let a4NextStep = 1;
+
+        function openActivity4() {
+            navigateTo('act4');
+            initActivity4();
+        }
+
+        function initActivity4() {
+            a4NextStep = 1;
+            const slots = document.getElementById('a4-slots');
+            const pool = document.getElementById('a4-pool');
+            slots.innerHTML = '';
+            pool.innerHTML = '';
+
+            GROWTH_STAGES.forEach(s => {
+                const slot = document.createElement('div');
+                slot.id = 'a4-slot-' + s.step;
+                slot.className = 'drop-zone bg-white rounded-2xl p-3 text-center min-h-[135px] flex flex-col items-center justify-center';
+                slot.innerHTML = `<span class="text-2xl font-extrabold text-slate-300">Tahap ${s.step}</span>`;
+                slots.appendChild(slot);
+            });
+
+            [...GROWTH_STAGES].sort(() => Math.random() - 0.5).forEach(s => {
+                const card = document.createElement('button');
+                card.id = 'a4-card-' + s.step;
+                card.className = 'card-tile btn-3d bg-white hover:bg-amber-50 rounded-2xl p-3 flex flex-col items-center text-center';
+                card.innerHTML = `<span class="text-5xl mb-1">${s.emoji}</span><span class="font-extrabold text-sm text-slate-800">${s.title.replace(/^\d+\.\s/, '')}</span>`;
+                card.onclick = () => selectGrowthStep(s, card);
+                pool.appendChild(card);
+            });
+
+            speak('Wah, biji kecil bisa tumbuh menjadi tanaman! Yuk, susun urutannya bersama Bimo mulai dari Biji!');
+        }
+
+        function selectGrowthStep(stage, cardEl) {
+            if (cardEl.dataset.used === 'true') return;
+            state.totalAttempts += 1;
+            state.questionsTried += 1;
+
+            if (stage.step === a4NextStep) {
+                cardEl.dataset.used = 'true';
+                cardEl.classList.add('opacity-30');
+                const slot = document.getElementById('a4-slot-' + stage.step);
+                slot.className = 'bg-emerald-100 border-4 border-emerald-500 rounded-2xl p-3 text-center min-h-[135px] flex flex-col items-center justify-center animate-pop';
+                slot.innerHTML = `<span class="text-5xl mb-1">${stage.emoji}</span><span class="font-extrabold text-xs text-emerald-900">${stage.title}</span>`;
+
+                playGrowSFX();
+                speak(stage.desc);
+                a4NextStep++;
+
+                if (a4NextStep > GROWTH_STAGES.length) {
+                    state.stars += 2;
+                    state.correctCount += 1;
+                    state.completed.act4 = true;
+                    updateHeaderUI();
+                    setTimeout(() => {
+                        showFeedback(true, 'Hebat! Kamu mendapatkan bintang!', 'Urutan pertumbuhan tanaman sudah tersusun sempurna!');
+                    }, 1000);
+                }
+            } else {
+                state.needsStimulation.add(ACTIVITY_LABELS.act4);
+                playGentleWrongSFX();
+                speak(`Tidak apa-apa, ayo kita cari tahap nomor ${a4NextStep} terlebih dahulu!`);
+            }
+        }
+
+        /* =========================================================
+           9. KEGIATAN 5: MANFAAT TANAMAN
+        ========================================================== */
+        const A5_QUESTIONS = [
+            { emoji: '🌳', title: 'Pohon Besar yang Rindang', correct: 'Memberikan keteduhan dan udara segar', options: ['Memberikan keteduhan dan udara segar', 'Untuk dibuat mainan mobil', 'Membuat halaman menjadi panas'] },
+            { emoji: '🥭', title: 'Pohon Mangga', correct: 'Menghasilkan buah untuk dimakan', options: ['Menghasilkan buah untuk dimakan', 'Untuk dijadikan sepatu', 'Membuat air kolam kotor'] },
+            { emoji: '🌺', title: 'Bunga Warna-Warni', correct: 'Memperindah taman dan menarik kupu-kupu', options: ['Memperindah taman dan menarik kupu-kupu', 'Untuk mengganti buku tulis', 'Membuat tanah menjadi kering'] },
+            { emoji: '🥕', title: 'Tanaman Wortel', correct: 'Dapat dimakan sebagai sayuran sehat', options: ['Dapat dimakan sebagai sayuran sehat', 'Untuk dipakai sebagai topi', 'Untuk mencuci piring'] },
+            { emoji: '🫚', title: 'Tanaman Jahe & Kunyit', correct: 'Dimanfaatkan sebagai obat dan bumbu', options: ['Dimanfaatkan sebagai obat dan bumbu', 'Untuk bermain sepak bola', 'Untuk menggambar di kertas'] }
+        ];
+
+        let a5Idx = 0;
+
+        function openActivity5() {
+            a5Idx = 0;
+            navigateTo('act5');
+            renderAct5();
+        }
+
+        function renderAct5() {
+            const item = A5_QUESTIONS[a5Idx];
+            document.getElementById('a5-progress').textContent = `Soal ${a5Idx + 1} / ${A5_QUESTIONS.length}`;
+            document.getElementById('a5-emoji').textContent = item.emoji;
+            document.getElementById('a5-title').textContent = item.title;
+            speak(`Apa manfaat dari ${item.title}?`);
+
+            const count = state.difficulty === 'mudah' ? 2 : 3;
+            const distractors = item.options.filter(o => o !== item.correct).slice(0, count - 1);
+            const choices = [item.correct, ...distractors].sort(() => Math.random() - 0.5);
+
+            const container = document.getElementById('a5-options');
+            container.innerHTML = '';
+
+            choices.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = 'card-tile btn-3d bg-white hover:bg-teal-50 rounded-3xl p-5 text-lg md:text-xl font-extrabold text-slate-800 min-h-[120px]';
+                btn.textContent = opt;
+                btn.onclick = () => {
+                    state.totalAttempts += 1;
+                    state.questionsTried += 1;
+                    if (opt === item.correct) {
+                        state.stars += 1;
+                        state.correctCount += 1;
+                        updateHeaderUI();
+                        showFeedback(true, 'Hebat! Kamu mendapatkan bintang!', `${item.title} bermanfaat untuk ${opt.toLowerCase()}.`, () => {
+                            a5Idx++;
+                            if (a5Idx < A5_QUESTIONS.length) renderAct5();
+                            else {
+                                state.completed.act5 = true;
+                                updateHeaderUI();
+                                navigateTo('menu');
+                            }
+                        });
+                    } else {
+                        state.needsStimulation.add(ACTIVITY_LABELS.act5);
+                        showFeedback(false, 'Tidak apa-apa, ayo kita coba bersama!', 'Pikirkan kembali manfaat tanaman ini bagi kita!');
+                    }
+                };
+                container.appendChild(btn);
+            });
+        }
+
+        /* =========================================================
+           10. KEGIATAN 6: AYO MERAWAT TANAMAN (AMAN UNTUK ANAK)
+        ========================================================== */
+        const GARDEN_CARE_STEPS = [
+            { step: 1, toolId: 'sapu', toolName: 'Sapu Taman', toolEmoji: '🧹', visualBefore: '🪴🍂', instruction: 'Langkah 1: Ayo sapu daun kering di sekitar pot tanaman!' },
+            { step: 2, toolId: 'biji', toolName: 'Biji Tanaman', toolEmoji: '🌰', visualBefore: '🪴', instruction: 'Langkah 2: Ayo tanam biji ke dalam tanah yang gembur!' },
+            { step: 3, toolId: 'gembor', toolName: 'Penyiram Air', toolEmoji: '🚿', visualBefore: '🪴🌰', instruction: 'Langkah 3: Ayo siram biji dengan air secukupnya!' },
+            { step: 4, toolId: 'matahari', toolName: 'Tempat Terang', toolEmoji: '☀️', visualBefore: '🌱💧', instruction: 'Langkah 4: Letakkan pot di tempat yang mendapat cahaya matahari!' }
+        ];
+
+        let a6CurrentStep = 0;
+
+        function openActivity6() {
+            a6CurrentStep = 0;
+            navigateTo('act6');
+            renderAct6();
+        }
+
+        function renderAct6() {
+            const current = GARDEN_CARE_STEPS[a6CurrentStep];
+            document.getElementById('a6-step-badge').textContent = `Langkah ${a6CurrentStep + 1} / ${GARDEN_CARE_STEPS.length}`;
+            document.getElementById('a6-garden-visual').textContent = current.visualBefore;
+            document.getElementById('a6-instruction').textContent = current.instruction;
+            speak(current.instruction);
+
+            const toolsBox = document.getElementById('a6-tools');
+            toolsBox.innerHTML = '';
+
+            GARDEN_CARE_STEPS.forEach(t => {
+                const btn = document.createElement('button');
+                btn.className = 'card-tile btn-3d bg-white hover:bg-blue-50 rounded-3xl p-4 flex flex-col items-center text-center';
+                btn.innerHTML = `<span class="text-5xl mb-1">${t.toolEmoji}</span><span class="font-extrabold text-base text-slate-800">${t.toolName}</span>`;
+                btn.onclick = () => checkGardenTool(t.toolId);
+                toolsBox.appendChild(btn);
+            });
+        }
+
+        function performGardenCareStep() {
+            speak(GARDEN_CARE_STEPS[a6CurrentStep].instruction);
+        }
+
+        function checkGardenTool(toolId) {
+            const current = GARDEN_CARE_STEPS[a6CurrentStep];
+            state.totalAttempts += 1;
+            state.questionsTried += 1;
+
+            if (toolId === current.toolId) {
+                state.stars += 1;
+                state.correctCount += 1;
+                updateHeaderUI();
+                playGrowSFX();
+
+                a6CurrentStep++;
+                if (a6CurrentStep < GARDEN_CARE_STEPS.length) {
+                    showFeedback(true, 'Bagus sekali!', 'Kamu merawat tanaman dengan penuh kasih sayang!', () => {
+                        renderAct6();
+                    });
+                } else {
+                    document.getElementById('a6-garden-visual').textContent = '🌻✨🦋';
+                    state.completed.act6 = true;
+                    updateHeaderUI();
+                    showFeedback(true, 'Hebat! Kamu mendapatkan bintang!', 'Taman Bimo sekarang rapi, subur, dan berbunga indah!', () => {
+                        navigateTo('menu');
+                    });
+                }
+            } else {
+                state.needsStimulation.add(ACTIVITY_LABELS.act6);
+                showFeedback(false, 'Tidak apa-apa, ayo kita coba bersama!', current.instruction);
+            }
+        }
+
+        /* =========================================================
+           11. KEGIATAN 7: MENJAGA KEBERSIHAN LINGKUNGAN
+        ========================================================== */
+        const TRASH_DATA = [
+            { id: 't1', name: 'Kulit Pisang', emoji: '🍌', bin: 'organik' },
+            { id: 't2', name: 'Botol Plastik', emoji: '🧴', bin: 'anorganik' },
+            { id: 't3', name: 'Daun Kering', emoji: '🍂', bin: 'organik' },
+            { id: 't4', name: 'Kaleng Bekas', emoji: '🥫', bin: 'anorganik' },
+            { id: 't5', name: 'Sisa Apel', emoji: '🍎', bin: 'organik' },
+            { id: 't6', name: 'Kertas Bekas', emoji: '📄', bin: 'anorganik' }
+        ];
+
+        const HABIT_QUESTIONS = [
+            {
+                q: 'Mana perilaku yang baik untuk menjaga kebersihan taman?',
+                correct: 'Membuang sampah pada tempatnya 🗑️',
+                options: ['Membuang sampah pada tempatnya 🗑️', 'Membuang bungkus makanan di rumput ❌']
+            },
+            {
+                q: 'Apa yang harus kita lakukan terhadap tanaman di sekolah?',
+                correct: 'Menyiram dan menjaganya agar tidak rusak 🌱',
+                options: ['Menyiram dan menjaganya agar tidak rusak 🌱', 'Memetik dan menginjak bunga sembarangan ❌']
+            },
+            {
+                q: 'Bagaimana cara menghemat air saat menyiram tanaman?',
+                correct: 'Menutup keran air setelah selesai digunakan 🚰',
+                options: ['Menutup keran air setelah selesai digunakan 🚰', 'Membiarkan air keran terus mengalir ❌']
+            }
+        ];
+
+        let a7TrashDone = 0;
+        let selectedTrashItem = null;
+        let a7HabitIdx = 0;
+
+        function openActivity7() {
+            navigateTo('act7');
+            setAct7Mode('trash');
+        }
+
+        function setAct7Mode(mode) {
+            document.getElementById('a7-trash-view').classList.toggle('hidden', mode !== 'trash');
+            document.getElementById('a7-habit-view').classList.toggle('hidden', mode !== 'habit');
+            if (mode === 'trash') initTrashSorting();
+            else { a7HabitIdx = 0; renderHabitQuestion(); }
+        }
+
+        function initTrashSorting() {
+            a7TrashDone = 0;
+            selectedTrashItem = null;
+            document.getElementById('a7-trash-count').textContent = '0/6';
+            document.querySelectorAll('#a7-trash-view .bin-collected').forEach(el => el.innerHTML = '');
+
+            const pool = document.getElementById('a7-trash-items');
+            pool.innerHTML = '';
+
+            [...TRASH_DATA].sort(() => Math.random() - 0.5).forEach(t => {
+                const el = document.createElement('div');
+                el.id = 'trash-' + t.id;
+                el.draggable = true;
+                el.className = 'draggable-item btn-3d bg-white px-4 py-2 rounded-2xl flex items-center gap-2 font-extrabold';
+                el.innerHTML = `<span class="text-3xl">${t.emoji}</span><span>${t.name}</span>`;
+
+                el.addEventListener('dragstart', e => {
+                    e.dataTransfer.setData('text/plain', JSON.stringify(t));
+                    selectedTrashItem = t;
+                });
+
+                el.addEventListener('click', () => {
+                    if (el.dataset.done === 'true') return;
+                    document.querySelectorAll('#a7-trash-items > div').forEach(x => x.classList.remove('ring-4', 'ring-purple-500'));
+                    selectedTrashItem = t;
+                    el.classList.add('ring-4', 'ring-purple-500');
+                    speak(t.name);
+                });
+
+                pool.appendChild(el);
+            });
+
+            document.querySelectorAll('#a7-trash-view .drop-zone').forEach(zone => {
+                zone.ondragover = e => { e.preventDefault(); zone.classList.add('drag-over'); };
+                zone.ondragleave = () => zone.classList.remove('drag-over');
+                zone.ondrop = e => {
+                    e.preventDefault();
+                    zone.classList.remove('drag-over');
+                    const raw = e.dataTransfer.getData('text/plain');
+                    const obj = raw ? JSON.parse(raw) : selectedTrashItem;
+                    if (obj) validateTrashBin(obj, zone.dataset.bin);
+                };
+            });
+
+            speak('Ayo bersihkan taman Bimo dengan memilah sampah organik dan anorganik!');
+        }
+
+        function clickTrashBin(binType) {
+            if (selectedTrashItem) validateTrashBin(selectedTrashItem, binType);
+        }
+
+        function validateTrashBin(item, binType) {
+            const el = document.getElementById('trash-' + item.id);
+            if (!el || el.dataset.done === 'true') return;
+
+            state.totalAttempts += 1;
+            state.questionsTried += 1;
+
+            if (item.bin === binType) {
+                el.dataset.done = 'true';
+                el.classList.add('hidden');
+                const box = document.querySelector(`#a7-trash-view .drop-zone[data-bin="${binType}"] .bin-collected`);
+                box.innerHTML += `<span>${item.emoji}</span>`;
+
+                selectedTrashItem = null;
+                a7TrashDone++;
+                state.stars += 1;
+                state.correctCount += 1;
+                updateHeaderUI();
+                document.getElementById('a7-trash-count').textContent = `${a7TrashDone}/6`;
+                playSuccessSFX();
+                speak(`Hebat! ${item.name} masuk ke sampah ${binType}.`);
+
+                if (a7TrashDone === 6) {
+                    showFeedback(true, 'Taman Bimo Bersih Kembali!', 'Sekarang ayo pilih perilaku baik menjaga lingkungan!', () => {
+                        setAct7Mode('habit');
+                    });
+                }
+            } else {
+                state.needsStimulation.add(ACTIVITY_LABELS.act7);
+                playGentleWrongSFX();
+                speak(`Tidak apa-apa, ayo coba tempat sampah satunya untuk ${item.name}!`);
+            }
+        }
+
+        function renderHabitQuestion() {
+            const item = HABIT_QUESTIONS[a7HabitIdx];
+            document.getElementById('a7-habit-q').textContent = item.q;
+            speak(item.q);
+
+            const container = document.getElementById('a7-habit-options');
+            container.innerHTML = '';
+
+            [...item.options].sort(() => Math.random() - 0.5).forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = 'card-tile btn-3d bg-white hover:bg-purple-50 rounded-3xl p-6 text-xl font-extrabold text-slate-800';
+                btn.textContent = opt;
+                btn.onclick = () => {
+                    state.totalAttempts += 1;
+                    state.questionsTried += 1;
+                    if (opt === item.correct) {
+                        state.stars += 1;
+                        state.correctCount += 1;
+                        updateHeaderUI();
+                        showFeedback(true, 'Hebat! Kamu mendapatkan bintang!', 'Itu adalah perilaku peduli lingkungan!', () => {
+                            a7HabitIdx++;
+                            if (a7HabitIdx < HABIT_QUESTIONS.length) renderHabitQuestion();
+                            else {
+                                state.completed.act7 = true;
+                                updateHeaderUI();
+                                navigateTo('menu');
+                            }
+                        });
+                    } else {
+                        state.needsStimulation.add(ACTIVITY_LABELS.act7);
+                        showFeedback(false, 'Tidak apa-apa, ayo kita coba bersama!', 'Pilih perilaku yang membuat taman tetap bersih dan indah!');
+                    }
+                };
+                container.appendChild(btn);
+            });
+        }
+
+        /* =========================================================
+           12. KEGIATAN 8: KUIS DAN PERMAINAN BINTANG (10 SOAL)
+        ========================================================== */
+        const QUIZ_BANK = [
+            { q: 'Tanaman manakah yang termasuk kelompok tanaman sayur?', correct: '🥕 Wortel', options: ['🥕 Wortel', '🥭 Mangga', '🌹 Mawar', '🫚 Jahe'] },
+            { q: 'Bagian tanaman yang menyerap air dari dalam tanah adalah...', correct: '🌱 Akar', options: ['🌱 Akar', '🌻 Bunga', '🍎 Buah', '🍃 Daun'] },
+            { q: 'Apa yang dibutuhkan tanaman agar dapat tumbuh subur?', correct: '💧 Air & Matahari', options: ['💧 Air & Matahari', '⚽ Bola Mainan', '👟 Sepatu', '🧸 Boneka'] },
+            { q: 'Tahap pertama pertumbuhan tanaman dimulai dari...', correct: '🌰 Biji', options: ['🌰 Biji', '🌳 Pohon Besar', '🌺 Bunga Mekar', '🍎 Buah Matang'] },
+            { q: 'Apa manfaat pohon besar di halaman sekolah?', correct: '🌳 Memberi keteduhan', options: ['🌳 Memberi keteduhan', '🗑️ Membuat sampah', '🔥 Membuat panas', '💨 Mengotori udara'] },
+            { q: 'Tanaman manakah yang termasuk tanaman bunga?', correct: '🌻 Bunga Matahari', options: ['🌻 Bunga Matahari', '🥬 Bayam', '🍌 Pisang', '🍆 Terong'] },
+            { q: 'Bagian tanaman yang melindungi biji di dalamnya adalah...', correct: '🍎 Buah', options: ['🍎 Buah', '🌱 Akar', '🎋 Batang', '🍃 Daun'] },
+            { q: 'Bagaimana cara merawat tanaman di taman?', correct: '🚿 Menyiram secukupnya', options: ['🚿 Menyiram secukupnya', '🦶 Menginjak tanaman', '✂️ Mematahkan ranting', '🗑️ Membuang sampah di pot'] },
+            { q: 'Ke mana kita membuang kulit pisang dan daun kering?', correct: '🟢 Sampah Organik', options: ['🟢 Sampah Organik', '🟡 Sampah Plastik', '🌊 Ke dalam kolam', '🛣️ Di jalan raya'] },
+            { q: 'Tanaman manakah yang digunakan sebagai bumbu dan obat?', correct: '🫚 Jahe', options: ['🫚 Jahe', '🌹 Mawar', '🍊 Jeruk', '🥬 Kangkung'] }
+        ];
+
+        let a8Idx = 0;
+
+        function openActivity8() {
+            a8Idx = 0;
+            navigateTo('act8');
+            renderQuiz8();
+        }
+
+        function renderQuiz8() {
+            const item = QUIZ_BANK[a8Idx];
+            document.getElementById('a8-progress').textContent = `Soal ${a8Idx + 1} / ${QUIZ_BANK.length}`;
+            document.getElementById('a8-bar').style.width = `${((a8Idx + 1) / QUIZ_BANK.length) * 100}%`;
+            document.getElementById('a8-question').textContent = item.q;
+            speak(item.q);
+
+            const maxOpts = state.difficulty === 'mudah' ? 2 : (state.difficulty === 'sedang' ? 3 : 4);
+            const distractors = item.options.filter(o => o !== item.correct).slice(0, maxOpts - 1);
+            const choices = [item.correct, ...distractors].sort(() => Math.random() - 0.5);
+
+            const container = document.getElementById('a8-options');
+            container.innerHTML = '';
+
+            choices.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = 'card-tile btn-3d bg-white hover:bg-rose-50 rounded-3xl p-5 text-2xl font-extrabold text-slate-800 min-h-[115px]';
+                btn.textContent = opt;
+                btn.onclick = () => {
+                    state.totalAttempts += 1;
+                    state.questionsTried += 1;
+                    if (opt === item.correct) {
+                        state.stars += 1;
+                        state.correctCount += 1;
+                        updateHeaderUI();
+                        showFeedback(true, 'Hebat! Kamu mendapatkan bintang!', 'Bagus sekali, kamu sudah membantu Bimo!', () => {
+                            a8Idx++;
+                            if (a8Idx < QUIZ_BANK.length) renderQuiz8();
+                            else {
+                                state.completed.act8 = true;
+                                updateHeaderUI();
+                                showFeedback(true, 'Selamat! Petualangan Selesai!', 'Kamu hebat sudah belajar mengenal tanaman dan lingkungan!', () => {
+                                    navigateTo('report');
+                                });
+                            }
+                        });
+                    } else {
+                        state.needsStimulation.add(ACTIVITY_LABELS.act8);
+                        showFeedback(false, 'Tidak apa-apa, ayo kita coba bersama!', 'Dengarkan pertanyaan Bimo sekali lagi ya!');
+                    }
+                };
+                container.appendChild(btn);
+            });
+        }
+
+        /* =========================================================
+           13. LAPORAN HASIL BELAJAR (DATA NYATA & UNDUH CSV)
+        ========================================================== */
+        function renderReportScreen() {
+            const now = new Date();
+            document.getElementById('rep-date').textContent = now.toLocaleDateString('id-ID', {
+                weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+            });
+
+            const mins = Math.max(1, Math.round((Date.now() - state.startTime) / 60000));
+            document.getElementById('rep-duration').textContent = `${mins} menit`;
+
+            const doneKeys = Object.keys(state.completed).filter(k => state.completed[k]);
+            document.getElementById('rep-done').textContent = `${doneKeys.length} / 8 Kegiatan`;
+            document.getElementById('rep-q-tried').textContent = state.questionsTried;
+            document.getElementById('rep-correct').textContent = state.correctCount;
+            document.getElementById('rep-attempts').textContent = state.totalAttempts;
+            document.getElementById('rep-stars').textContent = state.stars;
+
+            const completedNames = doneKeys.map(k => ACTIVITY_LABELS[k]);
+            document.getElementById('rep-completed-list').textContent = completedNames.length > 0
+                ? completedNames.join(', ')
+                : 'Belum ada kegiatan yang diselesaikan.';
+
+            const stimArr = Array.from(state.needsStimulation);
+            document.getElementById('rep-stimulate-list').textContent = stimArr.length > 0
+                ? stimArr.join(', ')
+                : 'Belum ada catatan pengulangan.';
+
+            const obsEl = document.getElementById('rep-observation');
+            if (state.totalAttempts === 0) {
+                obsEl.textContent = 'Belum ada aktivitas bermain yang tercatat. Ajak anak mencoba kegiatan di Peta Taman Hijau bersama Bimo.';
+            } else {
+                const notes = [];
+                if (state.completed.act2) notes.push('Anak dapat mengenali dan mencocokkan bagian-bagian tanaman.');
+                if (state.completed.act4) notes.push('Anak dapat mengurutkan tahap pertumbuhan tanaman dari biji.');
+                if (state.completed.act7) notes.push('Anak menunjukkan pemahaman memilah sampah dan menjaga kebersihan lingkungan.');
+                if (stimArr.length > 0) notes.push(`Anak masih membutuhkan pendampingan pada materi: ${stimArr.join(', ')}.`);
+                if (notes.length === 0) notes.push(`Anak telah mencoba ${state.questionsTried} tantangan dan mengumpulkan ${state.stars} bintang dengan antusias.`);
+                obsEl.textContent = notes.join(' ');
+            }
+        }
+
+        function downloadReportCSV() {
+            const name = (state.childName || 'Peserta_Didik_PAUD').replace(/,/g, ' ');
+            const dateStr = new Date().toLocaleDateString('id-ID');
+            const mins = Math.max(1, Math.round((Date.now() - state.startTime) / 60000));
+            const doneCount = Object.values(state.completed).filter(Boolean).length;
+            const completedStr = Object.keys(state.completed).filter(k => state.completed[k]).map(k => ACTIVITY_LABELS[k]).join('; ') || '-';
+            const stimStr = Array.from(state.needsStimulation).join('; ') || '-';
+
+            const rows = [
+                ['Nama Anak', 'Tanggal', 'Lama Bermain', 'Kegiatan Selesai', 'Pertanyaan Dicoba', 'Jawaban Benar', 'Total Percobaan', 'Total Bintang', 'Materi Selesai', 'Perlu Stimulasi'],
+                [name, dateStr, `${mins} menit`, `${doneCount}/8`, state.questionsTried, state.correctCount, state.totalAttempts, state.stars, completedStr, stimStr]
+            ];
+
+            const csv = rows.map(r => r.join(',')).join('\n');
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.setAttribute('download', `Laporan_Taman_Hijau_${name.replace(/\s+/g, '_')}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        function resetAllProgress() {
+            state.childName = '';
+            state.startTime = Date.now();
+            state.stars = 0;
+            state.questionsTried = 0;
+            state.correctCount = 0;
+            state.totalAttempts = 0;
+            state.completed = { act1: false, act2: false, act3: false, act4: false, act5: false, act6: false, act7: false, act8: false };
+            state.needsStimulation.clear();
+
+            document.getElementById('rep-child-name').value = '';
+            document.getElementById('ctrl-child-name').value = '';
+            updateHeaderUI();
+            closeModal('modal-reset');
+            navigateTo('splash');
+        }
+
+        // Inisialisasi Avatar Bimo saat halaman siap
+        window.onload = function() {
+            document.getElementById('bimo-splash').innerHTML = getBimoSVG('happy');
+            document.getElementById('bimo-menu-mini').innerHTML = getBimoSVG('happy');
+            document.getElementById('bimo-quiz').innerHTML = getBimoSVG('excited');
+            document.getElementById('bimo-feedback').innerHTML = getBimoSVG('excited');
+        };
+    </script>
+</body>
+</html>
